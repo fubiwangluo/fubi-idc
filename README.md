@@ -9,6 +9,11 @@
 ![MySQL](https://img.shields.io/badge/MySQL-5.7%20%2F%208.0-4479A1?logo=mysql&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
+## 交流
+
+- 作者 QQ：`2682281633`
+- 伏笔网络交流群：`1082900520`
+
 ## 功能
 
 ### 商品与销售
@@ -52,6 +57,20 @@
 - RBAC 角色权限、数据范围、审计日志
 - 接口插件：支付、短信、实名，支持 ZIP 上传安装
 - 登录限流、接口限流、CSRF、安全响应头
+
+## 运行效果
+
+| 官网首页 | 产品与购买 |
+| --- | --- |
+| ![官网首页](docs/screenshots/home.jpg) | ![产品与购买](docs/screenshots/products.jpg) |
+
+| 客户中心 | 我的服务 |
+| --- | --- |
+| ![客户中心](docs/screenshots/account.jpg) | ![我的服务](docs/screenshots/service.jpg) |
+
+| 管理后台 | 上游供应商配置 |
+| --- | --- |
+| ![管理后台](docs/screenshots/admin.jpg) | ![上游供应商配置](docs/screenshots/supplier.jpg) |
 
 ## 技术栈
 
