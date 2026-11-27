@@ -91,13 +91,23 @@
 
 ## 宝塔面板安装（推荐）
 
-宝塔用户请直接下载 Release 中的 **`fubi-idc-bt.zip`**，已内置 `vendor/`，**不需要 Composer、Docker 或 Docker Compose**。
+宝塔面板安装 **PHP 8.2 + MySQL 8.0 + Composer** 后，按下面步骤部署即可。不需要 Docker 或 Docker Compose。
+
+> `vendor/` 是 Composer 依赖目录，不在 Git 仓库中。安装 PHP/Nginx 不会自动生成它，需要在站点目录执行 `composer install`。
 
 1. 宝塔软件商店安装：**Nginx + PHP 8.2 + MySQL 8.0**。
 2. PHP 8.2 确认扩展：`pdo_mysql`、`mbstring`、`openssl`、`fileinfo`、`curl`、`gd`、`zip`。
-3. 宝塔「网站」新建站点，域名填你的域名。
-4. 站点设置 → **网站目录 → 运行目录** 选择 `/public`。
-5. 站点设置 → **伪静态** 选择 `thinkphp`，或粘贴：
+3. 确认宝塔已有 Composer：
+
+```bash
+composer --version
+```
+
+如果没有，在宝塔「软件商店」安装 Composer，或使用 PHP 设置中的 Composer。
+
+4. 宝塔「网站」新建站点，域名填你的域名。
+5. 站点设置 → **网站目录 → 运行目录** 选择 `/public`。
+6. 站点设置 → **伪静态** 选择 `thinkphp`，或粘贴：
 
 ```nginx
 location / {
@@ -105,14 +115,21 @@ location / {
 }
 ```
 
-6. 宝塔「数据库」新建数据库，字符集 `utf8mb4`。
-7. 上传并解压 `fubi-idc-bt.zip` 到站点目录，导入数据库：
+7. 上传源码到站点目录，或执行：
+
+```bash
+cd /www/wwwroot/你的站点目录
+git clone <仓库地址> .
+composer install --no-dev --optimize-autoloader
+```
+
+8. 宝塔「数据库」新建数据库，字符集 `utf8mb4`，然后导入：
 
 ```bash
 mysql -uroot -p --default-character-set=utf8mb4 数据库名 < install/install.sql
 ```
 
-8. 复制 `.env.example` 为 `.env`，填写数据库、`APP_KEY`、`ADMIN_TOKEN`：
+9. 复制 `.env.example` 为 `.env`，填写数据库、`APP_KEY`、`ADMIN_TOKEN`：
 
 ```ini
 APP_DEBUG = false
@@ -128,7 +145,7 @@ DB_CHARSET = utf8mb4
 DB_PREFIX = fa_
 ```
 
-9. 设置目录权限：
+10. 设置目录权限：
 
 ```bash
 chown -R www:www /www/wwwroot/你的站点目录
@@ -136,7 +153,7 @@ chmod -R 775 storage runtime public/uploads
 chmod 600 .env
 ```
 
-10. 在宝塔中申请 SSL，开启 HTTPS。
+11. 在宝塔中申请 SSL，开启 HTTPS。
 
 访问：
 
@@ -153,7 +170,7 @@ chmod 600 .env
 
 > 首次登录后请立即修改密码，并重新生成 `.env` 中的 `APP_KEY` / `ADMIN_TOKEN`。
 
-源码安装、Nginx 原生配置和开发者部署方式见 [INSTALL.md](INSTALL.md)。
+Nginx 原生配置和开发者部署方式见 [INSTALL.md](INSTALL.md)。
 
 ## 目录结构
 
