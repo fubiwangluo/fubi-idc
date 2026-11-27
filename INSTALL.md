@@ -2,14 +2,11 @@
 
 伏笔云 Fubi 推荐使用 **宝塔面板** 部署，不需要 Docker 或 Docker Compose。
 
-宝塔安装有两种方式：
-
-- **方式一：宝塔一键包**：已包含 `vendor/`，不需要 Composer，适合只想上传压缩包的用户。
-- **方式二：源码 + Composer**：GitHub 源码不含 `vendor/`，执行 `composer install` 生成。
+仓库已经内置 `vendor/`，**GitHub 源码 ZIP 和 Release 包都可以直接上传部署，不需要执行 Composer**。
 
 ---
 
-## 一、宝塔一键包（含 vendor）
+## 一、宝塔面板安装
 
 ### 1. 安装运行环境
 
@@ -25,17 +22,9 @@ PHP 8.2 需要扩展：
 pdo_mysql  mbstring  openssl  fileinfo  curl  gd  zip
 ```
 
-### 2. 下载一键包
+缺少扩展时，在宝塔「软件商店 → PHP 8.2 → 安装扩展」中安装。
 
-打开 Release 页面，下载：
-
-```text
-fubi-idc-bt.zip
-```
-
-这个包已经包含 `vendor/`，不需要执行 Composer。
-
-### 3. 新建站点
+### 2. 新建站点和数据库
 
 宝塔「网站 → 添加站点」：
 
@@ -54,9 +43,11 @@ location / {
 }
 ```
 
-### 4. 上传并解压
+### 3. 上传源码
 
-把 `fubi-idc-bt.zip` 上传到站点根目录并解压，确保目录结构是：
+从 GitHub 下载源码 ZIP，或下载 Release 包，上传到站点根目录并解压。
+
+目录结构应类似：
 
 ```text
 /www/wwwroot/你的站点/
@@ -65,11 +56,14 @@ location / {
 ├── public/
 ├── install/
 ├── vendor/
+├── composer.json
 ├── .env.example
 └── ...
 ```
 
-### 5. 导入数据库
+> `vendor/` 已经包含在仓库中，不需要再执行 Composer。
+
+### 4. 导入数据库
 
 宝塔「数据库」中找到刚创建的数据库，点击「导入」，选择：
 
@@ -85,7 +79,7 @@ mysql -uroot -p --default-character-set=utf8mb4 数据库名 < install/install.s
 
 > `install/install.sql` 会先删除旧表再重建，只能导入新库或确认可清空的库。
 
-### 6. 配置 `.env`
+### 5. 配置 `.env`
 
 复制 `.env.example` 为 `.env`，编辑：
 
@@ -113,7 +107,9 @@ DEFAULT_LANG = zh-cn
 openssl rand -hex 32
 ```
 
-### 7. 设置权限
+### 6. 设置权限
+
+宝塔「文件」中把站点目录所有者设为 `www`，或执行：
 
 ```bash
 chown -R www:www /www/wwwroot/你的站点
@@ -121,11 +117,17 @@ chmod -R 775 storage runtime public/uploads
 chmod 600 .env
 ```
 
-### 8. 申请 SSL
+需要可写的目录：
+
+- `storage/`
+- `runtime/`
+- `public/uploads/`
+
+### 7. 申请 SSL
 
 宝塔站点设置 → SSL → Let's Encrypt，申请后开启强制 HTTPS。
 
-### 9. 登录
+### 8. 登录
 
 - 官网：`https://你的域名/`
 - 客户中心：`https://你的域名/login`
@@ -142,72 +144,15 @@ chmod 600 .env
 
 ---
 
-## 二、宝塔源码安装（Composer）
+## 二、源码开发（可选）
 
-如果下载的是 GitHub 源码，仓库不包含 `vendor/`，需要执行 Composer。
-
-### 1. 安装环境
-
-- Nginx
-- PHP 8.2 + 扩展：`pdo_mysql`、`mbstring`、`openssl`、`fileinfo`、`curl`、`gd`、`zip`
-- MySQL 8.0（或 5.7）
-- Composer
-
-确认 Composer：
-
-```bash
-composer --version
-```
-
-如果找不到命令，在宝塔「软件商店」安装 Composer。
-
-### 2. 新建站点
-
-- 域名：你的域名
-- PHP 版本：8.2
-- 数据库：新建 MySQL 数据库，字符集 `utf8mb4`
-- 运行目录：`/public`
-- 伪静态：`thinkphp` 或 `try_files` 规则
-
-### 3. 上传源码并安装依赖
-
-```bash
-cd /www/wwwroot/你的站点
-composer install --no-dev --optimize-autoloader
-```
-
-执行完成后会生成 `vendor/`。
-
-> 如果服务器无法访问 Packagist，可以在本机执行 `composer install`，再把 `vendor/` 上传到服务器。
-
-### 4. 导入数据库、配置 `.env`、权限、SSL
-
-与「方式一」第 5–8 步相同。
-
----
-
-## 三、源码安装（开发者）
-
-不使用宝塔时，可以使用 Nginx + PHP-FPM：
+普通部署不需要 Composer。只有二次开发需要更新依赖时，才执行：
 
 ```bash
 composer install --no-dev --optimize-autoloader
-cp .env.example .env
 ```
 
-创建数据库：
-
-```sql
-CREATE DATABASE fubi_idc CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
-
-导入：
-
-```bash
-mysql -uroot -p --default-character-set=utf8mb4 fubi_idc < install/install.sql
-```
-
-Nginx 配置：
+Nginx 原生配置：
 
 ```nginx
 server {
@@ -237,7 +182,7 @@ server {
 
 ---
 
-## 四、定时任务（可选）
+## 三、定时任务（可选）
 
 宝塔「计划任务」添加 Shell 脚本，或使用 crontab：
 
@@ -254,7 +199,7 @@ server {
 
 ---
 
-## 五、常见问题
+## 四、常见问题
 
 **页面 404 / 路由不生效**
 
@@ -268,17 +213,6 @@ server {
 - 确认 `.env` 数据库配置正确。
 - 确认 `storage/`、`runtime/` 可写。
 - 临时把 `APP_DEBUG` 设为 `true` 查看错误，排查后改回 `false`。
-
-**提示 vendor/autoload.php 不存在**
-
-- 使用源码安装时没有执行 `composer install`。
-- 进入站点根目录执行：
-
-```bash
-composer install --no-dev --optimize-autoloader
-```
-
-或者改用「宝塔一键包」。
 
 **登录提示安全校验失败**
 
@@ -296,7 +230,7 @@ composer install --no-dev --optimize-autoloader
 
 ---
 
-## 六、上线安全检查
+## 五、上线安全检查
 
 - [ ] 修改 `admin` 默认密码
 - [ ] 重新生成 `APP_KEY` / `ADMIN_TOKEN`

@@ -89,18 +89,15 @@
 - Nginx（推荐）或 Apache
 - Composer 2
 
-## 宝塔面板安装
+## 宝塔面板安装（推荐）
 
-宝塔软件商店安装 **Nginx + PHP 8.2 + MySQL 8.0**。下面两种方式任选一种。
+仓库已经内置 `vendor/`，**GitHub 源码 ZIP 和 Release 包都可以直接上传部署，不需要执行 Composer**。
 
-### 方式一：宝塔一键包（含 vendor，不想执行命令）
-
-适合只想上传压缩包、设置运行目录和伪静态的用户。
-
-1. 打开 [Releases](https://github.com/fubiwangluo/fubi-idc/releases/latest)，下载 **`fubi-idc-bt.zip`**。
-2. 宝塔「网站」新建站点，域名填你的域名。
-3. 站点设置 → **网站目录 → 运行目录** 选择 `/public`。
-4. 站点设置 → **伪静态** 选择 `thinkphp`，或粘贴：
+1. 宝塔软件商店安装：**Nginx + PHP 8.2 + MySQL 8.0**。
+2. PHP 8.2 确认扩展：`pdo_mysql`、`mbstring`、`openssl`、`fileinfo`、`curl`、`gd`、`zip`。
+3. 宝塔「网站」新建站点，域名填你的域名。
+4. 站点设置 → **网站目录 → 运行目录** 选择 `/public`。
+5. 站点设置 → **伪静态** 选择 `thinkphp`，或粘贴：
 
 ```nginx
 location / {
@@ -108,40 +105,14 @@ location / {
 }
 ```
 
-5. 把 `fubi-idc-bt.zip` 上传到站点根目录并解压。
-6. 宝塔「数据库」新建数据库，字符集 `utf8mb4`，导入 `install/install.sql`。
-7. 复制 `.env.example` 为 `.env`，填写数据库、`APP_KEY`、`ADMIN_TOKEN`。
-8. 设置 `storage`、`runtime`、`public/uploads` 可写。
-9. 宝塔申请 SSL，开启 HTTPS。
+6. 下载 GitHub 源码 ZIP 或 Release 包，上传到站点根目录并解压。
+7. 宝塔「数据库」新建数据库，字符集 `utf8mb4`，导入：
 
-这个包已经包含 `vendor/`，**不需要执行 Composer**。
-
-### 方式二：源码 + Composer
-
-适合开发者或需要自己管理依赖的用户。
-
-1. 宝塔安装 Composer，确认命令可用：
-
-```bash
-composer --version
+```text
+install/install.sql
 ```
 
-2. 新建站点，运行目录选择 `/public`，伪静态选择 `thinkphp`。
-3. 上传源码到站点根目录，执行：
-
-```bash
-cd /www/wwwroot/你的站点目录
-composer install --no-dev --optimize-autoloader
-```
-
-4. 新建 `utf8mb4` 数据库，导入 `install/install.sql`。
-5. 配置 `.env`、目录权限和 SSL。
-
-> GitHub 源码仓库不包含 `vendor/`，执行 `composer install` 后生成。
-
-### 通用配置
-
-`.env` 示例：
+8. 复制 `.env.example` 为 `.env`，填写数据库、`APP_KEY`、`ADMIN_TOKEN`：
 
 ```ini
 APP_DEBUG = false
@@ -157,13 +128,15 @@ DB_CHARSET = utf8mb4
 DB_PREFIX = fa_
 ```
 
-目录权限：
+9. 设置目录权限：
 
 ```bash
 chown -R www:www /www/wwwroot/你的站点目录
 chmod -R 775 storage runtime public/uploads
 chmod 600 .env
 ```
+
+10. 在宝塔中申请 SSL，开启 HTTPS。
 
 访问：
 
@@ -180,7 +153,9 @@ chmod 600 .env
 
 > 首次登录后请立即修改密码，并重新生成 `.env` 中的 `APP_KEY` / `ADMIN_TOKEN`。
 
-Nginx 原生配置和开发者部署方式见 [INSTALL.md](INSTALL.md)。
+> 只有二次开发需要更新依赖时，才需要执行 `composer install`。普通部署不需要 Composer。
+
+Nginx 原生配置见 [INSTALL.md](INSTALL.md)。
 
 ## 目录结构
 

@@ -10,7 +10,6 @@ Thumbs.db
 /.settings
 /.buildpath
 /.project
-/vendor
 /runtime/*
 !/runtime/.gitkeep
 
