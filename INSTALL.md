@@ -2,9 +2,14 @@
 
 伏笔云 Fubi 推荐使用 **宝塔面板** 部署，不需要 Docker 或 Docker Compose。
 
-> `vendor/` 是 Composer 依赖目录，不在 Git 仓库中。安装 PHP/Nginx 不会自动生成它，需要在站点目录执行 `composer install`。
+宝塔安装有两种方式：
 
-## 一、宝塔面板安装（推荐）
+- **方式一：宝塔一键包**：已包含 `vendor/`，不需要 Composer，适合只想上传压缩包的用户。
+- **方式二：源码 + Composer**：GitHub 源码不含 `vendor/`，执行 `composer install` 生成。
+
+---
+
+## 一、宝塔一键包（含 vendor）
 
 ### 1. 安装运行环境
 
@@ -13,7 +18,6 @@
 - Nginx 1.20+
 - PHP 8.2
 - MySQL 8.0（MySQL 5.7 也可运行）
-- Composer
 
 PHP 8.2 需要扩展：
 
@@ -21,17 +25,17 @@ PHP 8.2 需要扩展：
 pdo_mysql  mbstring  openssl  fileinfo  curl  gd  zip
 ```
 
-缺少扩展时，在宝塔「软件商店 → PHP 8.2 → 安装扩展」中安装。
+### 2. 下载一键包
 
-检查 Composer：
+打开 Release 页面，下载：
 
-```bash
-composer --version
+```text
+fubi-idc-bt.zip
 ```
 
-如果提示找不到命令，在宝塔「软件商店」安装 Composer，或使用 PHP 设置中的 Composer。
+这个包已经包含 `vendor/`，不需要执行 Composer。
 
-### 2. 新建站点和数据库
+### 3. 新建站点
 
 宝塔「网站 → 添加站点」：
 
@@ -39,11 +43,20 @@ composer --version
 - PHP 版本：8.2
 - 数据库：新建 MySQL 数据库，字符集 `utf8mb4`
 
-记下数据库名、用户名和密码。
+创建后进入站点设置：
 
-### 3. 上传源码并安装依赖
+- **网站目录 → 运行目录**：选择 `/public`
+- **伪静态**：选择 `thinkphp`，或粘贴：
 
-把源码上传到站点根目录，例如：
+```nginx
+location / {
+    try_files $uri $uri/ /index.php$is_args$args;
+}
+```
+
+### 4. 上传并解压
+
+把 `fubi-idc-bt.zip` 上传到站点根目录并解压，确保目录结构是：
 
 ```text
 /www/wwwroot/你的站点/
@@ -51,37 +64,9 @@ composer --version
 ├── config/
 ├── public/
 ├── install/
-├── composer.json
-├── composer.lock
+├── vendor/
 ├── .env.example
 └── ...
-```
-
-进入站点目录执行：
-
-```bash
-cd /www/wwwroot/你的站点
-composer install --no-dev --optimize-autoloader
-```
-
-执行完成后会生成：
-
-```text
-vendor/
-```
-
-> 如果服务器无法访问 Packagist，可以在本机执行 `composer install`，再把 `vendor/` 一起上传。
-
-### 4. 设置运行目录和伪静态
-
-站点设置 → **网站目录 → 运行目录**：选择 `/public`
-
-站点设置 → **伪静态**：选择 `thinkphp`，或粘贴：
-
-```nginx
-location / {
-    try_files $uri $uri/ /index.php$is_args$args;
-}
 ```
 
 ### 5. 导入数据库
@@ -130,19 +115,11 @@ openssl rand -hex 32
 
 ### 7. 设置权限
 
-宝塔「文件」中把站点目录所有者设为 `www`，或执行：
-
 ```bash
 chown -R www:www /www/wwwroot/你的站点
 chmod -R 775 storage runtime public/uploads
 chmod 600 .env
 ```
-
-需要可写的目录：
-
-- `storage/`
-- `runtime/`
-- `public/uploads/`
 
 ### 8. 申请 SSL
 
@@ -165,9 +142,53 @@ chmod 600 .env
 
 ---
 
-## 二、源码安装（开发者）
+## 二、宝塔源码安装（Composer）
 
-源码安装与宝塔安装步骤基本一致，只是使用命令行创建数据库和配置 Nginx：
+如果下载的是 GitHub 源码，仓库不包含 `vendor/`，需要执行 Composer。
+
+### 1. 安装环境
+
+- Nginx
+- PHP 8.2 + 扩展：`pdo_mysql`、`mbstring`、`openssl`、`fileinfo`、`curl`、`gd`、`zip`
+- MySQL 8.0（或 5.7）
+- Composer
+
+确认 Composer：
+
+```bash
+composer --version
+```
+
+如果找不到命令，在宝塔「软件商店」安装 Composer。
+
+### 2. 新建站点
+
+- 域名：你的域名
+- PHP 版本：8.2
+- 数据库：新建 MySQL 数据库，字符集 `utf8mb4`
+- 运行目录：`/public`
+- 伪静态：`thinkphp` 或 `try_files` 规则
+
+### 3. 上传源码并安装依赖
+
+```bash
+cd /www/wwwroot/你的站点
+composer install --no-dev --optimize-autoloader
+```
+
+执行完成后会生成 `vendor/`。
+
+> 如果服务器无法访问 Packagist，可以在本机执行 `composer install`，再把 `vendor/` 上传到服务器。
+
+### 4. 导入数据库、配置 `.env`、权限、SSL
+
+与「方式一」第 5–8 步相同。
+
+---
+
+## 三、源码安装（开发者）
+
+不使用宝塔时，可以使用 Nginx + PHP-FPM：
 
 ```bash
 composer install --no-dev --optimize-autoloader
@@ -186,7 +207,7 @@ CREATE DATABASE fubi_idc CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 mysql -uroot -p --default-character-set=utf8mb4 fubi_idc < install/install.sql
 ```
 
-Nginx 原生配置：
+Nginx 配置：
 
 ```nginx
 server {
@@ -216,7 +237,7 @@ server {
 
 ---
 
-## 三、定时任务（可选）
+## 四、定时任务（可选）
 
 宝塔「计划任务」添加 Shell 脚本，或使用 crontab：
 
@@ -233,7 +254,7 @@ server {
 
 ---
 
-## 四、常见问题
+## 五、常见问题
 
 **页面 404 / 路由不生效**
 
@@ -250,12 +271,14 @@ server {
 
 **提示 vendor/autoload.php 不存在**
 
-- 没有执行 `composer install`，或执行目录不在站点根目录。
-- 进入站点根目录重新执行：
+- 使用源码安装时没有执行 `composer install`。
+- 进入站点根目录执行：
 
 ```bash
 composer install --no-dev --optimize-autoloader
 ```
+
+或者改用「宝塔一键包」。
 
 **登录提示安全校验失败**
 
@@ -273,7 +296,7 @@ composer install --no-dev --optimize-autoloader
 
 ---
 
-## 五、上线安全检查
+## 六、上线安全检查
 
 - [ ] 修改 `admin` 默认密码
 - [ ] 重新生成 `APP_KEY` / `ADMIN_TOKEN`
