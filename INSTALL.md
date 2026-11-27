@@ -2,6 +2,8 @@
 
 伏笔云 Fubi 推荐使用 **宝塔面板** 部署，不需要 Docker 或 Docker Compose。
 
+> `vendor/` 是 Composer 依赖目录，不在 Git 仓库中。安装 PHP/Nginx 不会自动生成它，需要在站点目录执行 `composer install`。
+
 ## 一、宝塔面板安装（推荐）
 
 ### 1. 安装运行环境
@@ -11,6 +13,7 @@
 - Nginx 1.20+
 - PHP 8.2
 - MySQL 8.0（MySQL 5.7 也可运行）
+- Composer
 
 PHP 8.2 需要扩展：
 
@@ -20,17 +23,15 @@ pdo_mysql  mbstring  openssl  fileinfo  curl  gd  zip
 
 缺少扩展时，在宝塔「软件商店 → PHP 8.2 → 安装扩展」中安装。
 
-### 2. 下载安装包
+检查 Composer：
 
-下载 Release 中的：
-
-```text
-fubi-idc-bt.zip
+```bash
+composer --version
 ```
 
-这个包已经内置 `vendor/`，不需要再执行 Composer。
+如果提示找不到命令，在宝塔「软件商店」安装 Composer，或使用 PHP 设置中的 Composer。
 
-### 3. 新建站点
+### 2. 新建站点和数据库
 
 宝塔「网站 → 添加站点」：
 
@@ -38,20 +39,11 @@ fubi-idc-bt.zip
 - PHP 版本：8.2
 - 数据库：新建 MySQL 数据库，字符集 `utf8mb4`
 
-创建后进入站点设置：
+记下数据库名、用户名和密码。
 
-- **网站目录 → 运行目录**：选择 `/public`
-- **伪静态**：选择 `thinkphp`，或粘贴：
+### 3. 上传源码并安装依赖
 
-```nginx
-location / {
-    try_files $uri $uri/ /index.php$is_args$args;
-}
-```
-
-### 4. 上传代码
-
-把 `fubi-idc-bt.zip` 上传到站点根目录并解压，确保目录结构是：
+把源码上传到站点根目录，例如：
 
 ```text
 /www/wwwroot/你的站点/
@@ -59,9 +51,37 @@ location / {
 ├── config/
 ├── public/
 ├── install/
-├── vendor/
+├── composer.json
+├── composer.lock
 ├── .env.example
 └── ...
+```
+
+进入站点目录执行：
+
+```bash
+cd /www/wwwroot/你的站点
+composer install --no-dev --optimize-autoloader
+```
+
+执行完成后会生成：
+
+```text
+vendor/
+```
+
+> 如果服务器无法访问 Packagist，可以在本机执行 `composer install`，再把 `vendor/` 一起上传。
+
+### 4. 设置运行目录和伪静态
+
+站点设置 → **网站目录 → 运行目录**：选择 `/public`
+
+站点设置 → **伪静态**：选择 `thinkphp`，或粘贴：
+
+```nginx
+location / {
+    try_files $uri $uri/ /index.php$is_args$args;
+}
 ```
 
 ### 5. 导入数据库
@@ -147,7 +167,7 @@ chmod 600 .env
 
 ## 二、源码安装（开发者）
 
-仓库不提交 `vendor/`，从源码部署时执行：
+源码安装与宝塔安装步骤基本一致，只是使用命令行创建数据库和配置 Nginx：
 
 ```bash
 composer install --no-dev --optimize-autoloader
@@ -227,6 +247,15 @@ server {
 - 确认 `.env` 数据库配置正确。
 - 确认 `storage/`、`runtime/` 可写。
 - 临时把 `APP_DEBUG` 设为 `true` 查看错误，排查后改回 `false`。
+
+**提示 vendor/autoload.php 不存在**
+
+- 没有执行 `composer install`，或执行目录不在站点根目录。
+- 进入站点根目录重新执行：
+
+```bash
+composer install --no-dev --optimize-autoloader
+```
 
 **登录提示安全校验失败**
 
