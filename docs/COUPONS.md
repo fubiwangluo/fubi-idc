@@ -36,7 +36,6 @@
 - `fa_coupon_usages`：使用记录（每张账单唯一）。
 - `fa_orders` / `fa_invoices`：`coupon_id`、`coupon_code`、`discount`。
 
-迁移脚本：`docs/sql/20261105_coupons.sql`。
 
 ## 适用周期（2026-11）
 

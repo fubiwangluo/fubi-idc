@@ -4,7 +4,6 @@
 
 ## 一、数据表
 
-`fa_plugins`（迁移脚本 `docs/sql/20261105_plugins.sql`、`docs/sql/20261106_plugin_upload.sql`）：
 
 | 字段 | 说明 |
 | --- | --- |

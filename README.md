@@ -1,8 +1,10 @@
-# 伏笔IDC
+# 伏笔云 Fubi
 
-> 开源 IDC / 云服务器业务管理系统：商品、订单、账单、服务、工单、实名、发票、上游对接、监控与权限管理。
+> 伏笔云 Fubi · 开源 IDC / 云服务器业务与财务管理系统。
 
-基于 **ThinkPHP 8.1 + PHP 8.2 + MySQL** 开发，包含官网、客户中心和管理后台三端，适合中小型 IDC、云服务商、服务器代理商二次开发。
+伏笔云 Fubi 是一套面向 IDC、云服务商、服务器代理商和中小企业的 **业务/财务系统**，覆盖官网、客户中心和管理后台三端。系统包含商品、订单、账单、续费、工单、实名、发票、上游对接、服务监控、代理分级与 RBAC，适合二次开发和私有化部署。
+
+基于 **ThinkPHP 8.1 + PHP 8.2 + MySQL** 开发，推荐使用宝塔面板部署。
 
 ![PHP](https://img.shields.io/badge/PHP-8.2-777BB4?logo=php&logoColor=white)
 ![ThinkPHP](https://img.shields.io/badge/ThinkPHP-8.1-165DFF)
@@ -87,53 +89,54 @@
 - Nginx（推荐）或 Apache
 - Composer 2
 
-## 快速开始
+## 宝塔面板安装（推荐）
+
+宝塔用户请直接下载 Release 中的 **`fubi-idc-bt.zip`**，已内置 `vendor/`，**不需要 Composer、Docker 或 Docker Compose**。
+
+1. 宝塔软件商店安装：**Nginx + PHP 8.2 + MySQL 8.0**。
+2. PHP 8.2 确认扩展：`pdo_mysql`、`mbstring`、`openssl`、`fileinfo`、`curl`、`gd`、`zip`。
+3. 宝塔「网站」新建站点，域名填你的域名。
+4. 站点设置 → **网站目录 → 运行目录** 选择 `/public`。
+5. 站点设置 → **伪静态** 选择 `thinkphp`，或粘贴：
+
+```nginx
+location / {
+    try_files $uri $uri/ /index.php$is_args$args;
+}
+```
+
+6. 宝塔「数据库」新建数据库，字符集 `utf8mb4`。
+7. 上传并解压 `fubi-idc-bt.zip` 到站点目录，导入数据库：
 
 ```bash
-# 1. 安装依赖
-composer install --no-dev --optimize-autoloader
+mysql -uroot -p --default-character-set=utf8mb4 数据库名 < install/install.sql
+```
 
-# 2. 配置环境
-cp .env.example .env
-# 编辑 .env：数据库、APP_KEY、ADMIN_TOKEN
-# 生成密钥：openssl rand -hex 32
+8. 复制 `.env.example` 为 `.env`，填写数据库、`APP_KEY`、`ADMIN_TOKEN`：
 
-# 3. 创建数据库
-mysql -uroot -p -e "CREATE DATABASE fubi_idc CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+```ini
+APP_DEBUG = false
+APP_KEY = 用 openssl rand -hex 32 生成
+ADMIN_TOKEN = 用 openssl rand -hex 32 生成
 
-# 4. 导入表结构和初始化数据
-mysql -uroot -p --default-character-set=utf8mb4 fubi_idc < install/install.sql
+DB_HOST = 127.0.0.1
+DB_NAME = 你的数据库名
+DB_USER = 你的数据库用户
+DB_PASS = 你的数据库密码
+DB_PORT = 3306
+DB_CHARSET = utf8mb4
+DB_PREFIX = fa_
+```
 
-# 5. 目录权限（按 PHP-FPM 用户调整）
-chown -R www:www storage runtime public/uploads
+9. 设置目录权限：
+
+```bash
+chown -R www:www /www/wwwroot/你的站点目录
 chmod -R 775 storage runtime public/uploads
 chmod 600 .env
 ```
 
-Nginx 站点根目录必须指向 `public/`：
-
-```nginx
-server {
-    listen 80;
-    server_name idc.example.com;
-    root /www/wwwroot/fubi-idc/public;
-    index index.php;
-
-    location / {
-        try_files $uri $uri/ /index.php$is_args$args;
-    }
-
-    location ~ \.php$ {
-        include fastcgi_params;
-        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-        fastcgi_pass unix:/run/php/php8.2-fpm.sock;
-    }
-
-    location ~* \.(env|sql|log|key)$ {
-        deny all;
-    }
-}
-```
+10. 在宝塔中申请 SSL，开启 HTTPS。
 
 访问：
 
@@ -150,7 +153,7 @@ server {
 
 > 首次登录后请立即修改密码，并重新生成 `.env` 中的 `APP_KEY` / `ADMIN_TOKEN`。
 
-完整部署说明见 [INSTALL.md](INSTALL.md)。
+源码安装、Nginx 原生配置和开发者部署方式见 [INSTALL.md](INSTALL.md)。
 
 ## 目录结构
 
@@ -189,7 +192,7 @@ bin/                定时任务脚本
 
 ## 定时任务
 
-按需添加到 crontab：
+宝塔「计划任务」添加 Shell 脚本，或使用 crontab：
 
 ```cron
 */5 * * * *  php /path/to/fubi-idc/bin/service-monitor.php

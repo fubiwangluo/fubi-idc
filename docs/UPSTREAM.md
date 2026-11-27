@@ -65,13 +65,9 @@ app/service/
 
 ## 2. 数据库
 
-一次性执行：
+完整表结构见 `install/schema.sql`，首次安装直接导入 `install/install.sql`。
 
-```bash
-mysql -uroot fubi < docs/sql/20261026_upstream.sql
-```
-
-新增/变更：
+相关数据表：
 
 - `fa_suppliers`：汇率、取价方式、默认/续费加价、同步开关、最近同步时间等
 - `fa_product_groups`：上游分组 + 本地自定义分组、前台分类、分组级加价

@@ -55,7 +55,6 @@
 - `fa_users.phone` / `fa_users.phone_verified_at`
 - `fa_sms_codes`：验证码记录
 - `fa_throttles`：服务端限流计数
-- 迁移脚本：`docs/sql/20261031_phone_auth.sql`
 
 ## 六、注意
 

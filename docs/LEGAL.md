@@ -39,7 +39,6 @@
 - `fa_legal_document_versions`：历史版本，`type + version` 唯一。
 - `fa_user_agreements`：用户同意记录，`user_id + type + version` 唯一。
 
-迁移脚本：`docs/sql/20261109_legal.sql`。
 
 ## 注意
 

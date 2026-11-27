@@ -23,7 +23,6 @@
 
 `fa_service_transfers`：申请单号、服务、转出方、接收方、原因、状态、审核人、审核备注、时间。
 
-迁移脚本：`docs/sql/20261113_service_transfer_sms_ticket.sql`。
 
 ## 注意
 

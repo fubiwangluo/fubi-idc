@@ -39,7 +39,6 @@
 - `fa_referrals`：推介结算记录（邀请人、被邀请人、账单、金额、比例、佣金、状态）。
 - 设置项：`referral_enabled`、`referral_rate`、`referral_note`。
 
-迁移脚本：`docs/sql/20261104_referral.sql`。
 
 ## 佣金提现
 

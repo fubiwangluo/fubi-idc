@@ -34,4 +34,3 @@
 
 ## 四、迁移
 
-`docs/sql/20261102_tutorials.sql`：创建 `fa_tutorials`、清空 `fa_docs`、新增教程权限。

@@ -50,4 +50,3 @@
 
 `fa_services`：`suspend_at`、`suspend_reason`、`terminate_at`、`remind_stage`、`sync_action`。
 
-迁移脚本：`docs/sql/20261104_service_lifecycle.sql`。

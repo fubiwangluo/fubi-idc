@@ -39,4 +39,3 @@
 - 发票文件保存在 `storage/invoices/{requestId}/`，不通过 Web 根目录直接访问；下载需登录并校验归属，后台下载需 `finance.invoice.manage` 权限。
 - 部署脚本已排除 `storage/invoices`，不会因发布覆盖已上传发票。
 
-迁移脚本：`docs/sql/20261110_invoice_requests.sql`。

@@ -63,4 +63,3 @@ V10 走 `console/v1/host/{id}/chart`，魔方财务走 `provision/chart/{id}`。
 - `fa_service_monitors`：监控配置与最近指标
 - `fa_services.reinstall_at / reinstall_status / reinstall_os`：安装状态
 
-迁移脚本：`docs/sql/20261119_service_monitor.sql`。

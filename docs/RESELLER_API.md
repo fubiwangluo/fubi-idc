@@ -102,4 +102,3 @@ Authorization: Bearer fubi_xxx
 - `fa_product_qty_tiers`
 - `fa_api_keys`
 
-迁移脚本：`docs/sql/20261111_reseller_api.sql`。

@@ -1,70 +1,88 @@
-# 部署说明
+# 安装部署
 
-本文说明如何从源码部署伏笔IDC。适用于 Linux + Nginx + PHP-FPM + MySQL 的常规环境。
+伏笔云 Fubi 推荐使用 **宝塔面板** 部署，不需要 Docker 或 Docker Compose。
 
-## 1. 环境要求
+## 一、宝塔面板安装（推荐）
 
-- PHP 8.2+，扩展：`pdo_mysql`、`mbstring`、`openssl`、`fileinfo`、`curl`、`json`、`gd`、`zip`
-- MySQL 5.7+ 或 8.0+（utf8mb4）
-- Nginx 1.20+（推荐）或 Apache
-- Composer 2
+### 1. 安装运行环境
 
-检查 PHP：
+宝塔「软件商店」安装：
+
+- Nginx 1.20+
+- PHP 8.2
+- MySQL 8.0（MySQL 5.7 也可运行）
+
+PHP 8.2 需要扩展：
+
+```text
+pdo_mysql  mbstring  openssl  fileinfo  curl  gd  zip
+```
+
+缺少扩展时，在宝塔「软件商店 → PHP 8.2 → 安装扩展」中安装。
+
+### 2. 下载安装包
+
+下载 Release 中的：
+
+```text
+fubi-idc-bt.zip
+```
+
+这个包已经内置 `vendor/`，不需要再执行 Composer。
+
+### 3. 新建站点
+
+宝塔「网站 → 添加站点」：
+
+- 域名：你的域名
+- PHP 版本：8.2
+- 数据库：新建 MySQL 数据库，字符集 `utf8mb4`
+
+创建后进入站点设置：
+
+- **网站目录 → 运行目录**：选择 `/public`
+- **伪静态**：选择 `thinkphp`，或粘贴：
+
+```nginx
+location / {
+    try_files $uri $uri/ /index.php$is_args$args;
+}
+```
+
+### 4. 上传代码
+
+把 `fubi-idc-bt.zip` 上传到站点根目录并解压，确保目录结构是：
+
+```text
+/www/wwwroot/你的站点/
+├── app/
+├── config/
+├── public/
+├── install/
+├── vendor/
+├── .env.example
+└── ...
+```
+
+### 5. 导入数据库
+
+宝塔「数据库」中找到刚创建的数据库，点击「导入」，选择：
+
+```text
+install/install.sql
+```
+
+也可以通过命令行：
 
 ```bash
-php -v
-php -m | grep -E 'pdo_mysql|mbstring|openssl|fileinfo|curl|gd|zip'
+mysql -uroot -p --default-character-set=utf8mb4 数据库名 < install/install.sql
 ```
 
-## 2. 获取代码并安装依赖
+> `install/install.sql` 会先删除旧表再重建，只能导入新库或确认可清空的库。
 
-```bash
-git clone <你的仓库地址> fubi-idc
-cd fubi-idc
-composer install --no-dev --optimize-autoloader
-```
+### 6. 配置 `.env`
 
-如果服务器无法访问 Packagist，可先在本机执行 `composer install`，再把 `vendor/` 一起上传。
-
-## 3. 创建数据库
-
-```bash
-mysql -uroot -p -e "CREATE DATABASE fubi_idc CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
-```
-
-建议创建独立数据库账号：
-
-```sql
-CREATE USER 'fubi_idc'@'127.0.0.1' IDENTIFIED BY '替换为强密码';
-GRANT ALL PRIVILEGES ON fubi_idc.* TO 'fubi_idc'@'127.0.0.1';
-FLUSH PRIVILEGES;
-```
-
-## 4. 导入表结构和初始化数据
-
-```bash
-mysql -uroot -p --default-character-set=utf8mb4 fubi_idc < install/install.sql
-```
-
-> `install/install.sql` 会先 `DROP TABLE` 再重建，请勿在已有生产数据的库上执行。
-> 只需要表结构时使用 `install/schema.sql`；只需要初始化数据时使用 `install/data.sql`。
-
-初始化内容包括：
-
-- 50 张表
-- 超级管理员、7 个角色、91 个权限、5 个工单部门
-- 9 个内置插件注册记录（全部停用）
-- 站点基础设置
-- 不包含商品、客户、订单、供应商或任何密钥
-
-## 5. 配置 `.env`
-
-```bash
-cp .env.example .env
-chmod 600 .env
-```
-
-编辑 `.env`：
+复制 `.env.example` 为 `.env`，编辑：
 
 ```ini
 APP_DEBUG = false
@@ -72,13 +90,16 @@ APP_DEBUG = false
 APP_KEY = 用 openssl rand -hex 32 生成
 ADMIN_TOKEN = 用 openssl rand -hex 32 生成
 
+DB_TYPE = mysql
 DB_HOST = 127.0.0.1
-DB_NAME = fubi_idc
-DB_USER = fubi_idc
-DB_PASS = 替换为强密码
+DB_NAME = 你的数据库名
+DB_USER = 你的数据库用户
+DB_PASS = 你的数据库密码
 DB_PORT = 3306
 DB_CHARSET = utf8mb4
 DB_PREFIX = fa_
+
+DEFAULT_LANG = zh-cn
 ```
 
 生成密钥：
@@ -87,12 +108,65 @@ DB_PREFIX = fa_
 openssl rand -hex 32
 ```
 
-> `APP_KEY` 用于 SMTP 密码、证件号等敏感字段的 AES-256-GCM 加密。
-> 上线后不要随意更换；更换会导致已有密文无法解密。
+### 7. 设置权限
 
-## 6. Nginx 配置
+宝塔「文件」中把站点目录所有者设为 `www`，或执行：
 
-站点根目录必须指向 `public/`，不能指向项目根目录。
+```bash
+chown -R www:www /www/wwwroot/你的站点
+chmod -R 775 storage runtime public/uploads
+chmod 600 .env
+```
+
+需要可写的目录：
+
+- `storage/`
+- `runtime/`
+- `public/uploads/`
+
+### 8. 申请 SSL
+
+宝塔站点设置 → SSL → Let's Encrypt，申请后开启强制 HTTPS。
+
+### 9. 登录
+
+- 官网：`https://你的域名/`
+- 客户中心：`https://你的域名/login`
+- 管理后台：`https://你的域名/admin/login`
+
+默认管理员：
+
+```text
+账号：admin
+密码：Fubi@Admin2026
+```
+
+> 首次登录后立即修改密码。
+
+---
+
+## 二、源码安装（开发者）
+
+仓库不提交 `vendor/`，从源码部署时执行：
+
+```bash
+composer install --no-dev --optimize-autoloader
+cp .env.example .env
+```
+
+创建数据库：
+
+```sql
+CREATE DATABASE fubi_idc CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+导入：
+
+```bash
+mysql -uroot -p --default-character-set=utf8mb4 fubi_idc < install/install.sql
+```
+
+Nginx 原生配置：
 
 ```nginx
 server {
@@ -118,99 +192,65 @@ server {
 }
 ```
 
-重载：
+目录权限与 `.env` 配置同上。
 
-```bash
-nginx -t && systemctl reload nginx
-systemctl restart php8.2-fpm
-```
+---
 
-## 7. 目录权限
+## 三、定时任务（可选）
 
-按实际 PHP-FPM 用户调整（常见为 `www`、`www-data` 或 `nginx`）：
-
-```bash
-chown -R www:www /www/wwwroot/fubi-idc
-find /www/wwwroot/fubi-idc -type d -exec chmod 755 {} \;
-find /www/wwwroot/fubi-idc -type f -exec chmod 644 {} \;
-chmod -R 775 storage runtime public/uploads
-chmod 600 .env
-```
-
-需要可写的目录：
-
-- `storage/`：工单附件、实名照片、发票 PDF、插件、日志
-- `runtime/`：框架缓存、日志、Session
-- `public/uploads/`：活动封面、资讯封面、教程封面等
-
-## 8. 登录
-
-- 客户：`https://你的域名/login`
-- 管理员：`https://你的域名/admin/login`
-
-默认管理员：
-
-```text
-账号：admin
-密码：Fubi@Admin2026
-```
-
-> 首次登录后立即修改密码。正式环境不要保留默认密码。
-
-## 9. 定时任务
-
-按需添加：
+宝塔「计划任务」添加 Shell 脚本，或使用 crontab：
 
 ```cron
-*/5 * * * *  php /www/wwwroot/fubi-idc/bin/service-monitor.php >> /www/wwwroot/fubi-idc/storage/service-monitor.log 2>&1
-*/5 * * * *  php /www/wwwroot/fubi-idc/bin/service-lifecycle.php >> /www/wwwroot/fubi-idc/storage/service-lifecycle.log 2>&1
-*/30 * * * * php /www/wwwroot/fubi-idc/bin/invoice-expire.php >> /www/wwwroot/fubi-idc/storage/invoice-expire.log 2>&1
-15 * * * *   php /www/wwwroot/fubi-idc/bin/auto-renew.php >> /www/wwwroot/fubi-idc/storage/auto-renew.log 2>&1
-*/20 * * * * php /www/wwwroot/fubi-idc/bin/supplier-keepalive.php >> /www/wwwroot/fubi-idc/storage/supplier-keepalive.log 2>&1
-*/30 * * * * php /www/wwwroot/fubi-idc/bin/referral-settle.php >> /www/wwwroot/fubi-idc/storage/referral-settle.log 2>&1
+*/5 * * * *  php /www/wwwroot/fubi-idc/bin/service-monitor.php
+*/5 * * * *  php /www/wwwroot/fubi-idc/bin/service-lifecycle.php
+*/30 * * * * php /www/wwwroot/fubi-idc/bin/invoice-expire.php
+15 * * * *   php /www/wwwroot/fubi-idc/bin/auto-renew.php
+*/20 * * * * php /www/wwwroot/fubi-idc/bin/supplier-keepalive.php
+*/30 * * * * php /www/wwwroot/fubi-idc/bin/referral-settle.php
 ```
 
-> 只有配置并验证了上游、支付、邮件/短信后再开启自动续费、暂停/终止和到期提醒。
+> 未配置上游、支付、邮件/短信前，不要开启自动续费、自动暂停/终止和到期提醒。
 
-## 10. 备份
+---
 
-至少备份数据库和 `storage/`：
-
-```bash
-mysqldump --default-character-set=utf8mb4 -u fubi_idc -p fubi_idc | gzip > fubi_idc_$(date +%F).sql.gz
-tar -czf fubi_storage_$(date +%F).tar.gz storage public/uploads
-```
-
-## 11. 常见问题
+## 四、常见问题
 
 **页面 404 / 路由不生效**
-- Nginx `root` 是否指向 `public/`。
-- 是否配置 `try_files $uri $uri/ /index.php$is_args$args;`。
-- PHP-FPM 是否使用 8.2。
+
+- 运行目录是否设置为 `/public`。
+- 伪静态是否设置为 `thinkphp` 或添加 `try_files` 规则。
+- PHP 版本是否为 8.2。
 
 **500 / 空白页**
-- 查看 `runtime/log/` 与 PHP-FPM 日志。
-- 确认 `.env` 数据库配置正确、`storage/` 与 `runtime/` 可写。
-- 临时把 `APP_DEBUG` 设为 `true` 查看错误，排查后立即改回 `false`。
+
+- 查看 `runtime/log/` 和宝塔 PHP 日志。
+- 确认 `.env` 数据库配置正确。
+- 确认 `storage/`、`runtime/` 可写。
+- 临时把 `APP_DEBUG` 设为 `true` 查看错误，排查后改回 `false`。
 
 **登录提示安全校验失败**
-- 确认浏览器允许 Cookie，站点域名与访问域名一致。
+
+- 确认站点域名与访问域名一致。
 - 检查 `runtime/session/` 是否可写。
+- 检查浏览器是否允许 Cookie。
 
 **商品页没有商品**
-- 初始化数据不包含商品，需要在后台创建分组和商品，或添加上游供应商后同步。
+
+- 初始化数据不包含商品，需要在后台创建商品分组和商品，或添加上游供应商后同步。
 
 **余额支付不可用**
-- 后台「系统设置 → 支付设置」确认“余额支付”已开启。
 
-## 12. 上线安全检查
+- 后台「系统设置 → 支付设置」开启余额支付。
+
+---
+
+## 五、上线安全检查
 
 - [ ] 修改 `admin` 默认密码
 - [ ] 重新生成 `APP_KEY` / `ADMIN_TOKEN`
 - [ ] `APP_DEBUG = false`
 - [ ] `.env` 权限 600，且不在 Web 根目录
-- [ ] `install/` 目录导入后可删除或禁止访问
-- [ ] 配置 HTTPS
-- [ ] 配置数据库与 `storage/` 定期备份
-- [ ] 按需关闭客户注册、短信/邮件调试日志
+- [ ] `install/` 目录导入后删除或禁止访问
+- [ ] 开启 HTTPS
+- [ ] 配置数据库和 `storage/` 定期备份
 - [ ] 配置支付、短信、邮件、实名、上游供应商后再开启对应功能

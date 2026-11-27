@@ -63,4 +63,3 @@
 
 ## 五、迁移
 
-`docs/sql/20261102_wechat_login.sql`：创建绑定表、写入默认设置、新增 `settings.wechat` 权限。

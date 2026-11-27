@@ -15,7 +15,7 @@
 2. 保持改动聚焦，避免在一个 PR 中混入无关格式化。
 3. PHP 代码遵循 PSR-12 风格；视图保持现有缩进风格。
 4. 新增业务逻辑请放在 `app/service/`，控制器只做输入输出和权限判断。
-5. 数据库变更请同时更新 `install/schema.sql`、`install/install.sql`，并新增 `docs/sql/` 迁移脚本。
+5. 数据库变更请同时更新 `install/schema.sql` 和 `install/install.sql`。
 6. 提交前至少执行：
 
 ```bash
