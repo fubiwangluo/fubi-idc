@@ -1,0 +1,164 @@
+/*
+ * 用户中心独立后台布局的补充样式。
+ * 主体结构复用 admin.css，这里只补充顶部用户菜单和侧栏角标。
+ */
+
+.ac-console-badge {
+	margin-left: auto;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: #F53F3F;
+	color: #fff;
+	font-size: 10px;
+	line-height: 16px;
+}
+
+.ac-console-front {
+	margin-right: 16px;
+	color: #4E5969;
+	font-size: 13px;
+	text-decoration: none;
+}
+
+.ac-console-front:hover {
+	color: #165DFF;
+}
+
+/* 顶部用户下拉 */
+.ac-topmenu {
+	min-width: 224px;
+	padding: 6px 0;
+	border: 1px solid #E5E6EB;
+	border-radius: 8px;
+	box-shadow: 0 10px 28px rgba(29, 33, 41, .12);
+}
+
+.ac-topmenu__head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 16px 8px;
+}
+
+.ac-topmenu__avatar {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	width: 34px;
+	height: 34px;
+	border-radius: 8px;
+	background: #E8F3FF;
+	color: #165DFF;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.ac-topmenu__meta {
+	min-width: 0;
+}
+
+.ac-topmenu__meta b {
+	display: block;
+	overflow: hidden;
+	color: #1D2129;
+	font-size: 13px;
+	line-height: 18px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.ac-topmenu__meta small {
+	display: block;
+	overflow: hidden;
+	color: #86909C;
+	font-size: 11px;
+	line-height: 16px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.ac-topmenu .dropdown-item {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	padding: 8px 16px;
+	color: #4E5969;
+	font-size: 13px;
+	line-height: 20px;
+}
+
+.ac-topmenu .dropdown-item .bi {
+	flex: 0 0 auto;
+	width: 16px;
+	color: #86909C;
+	font-size: 14px;
+	text-align: center;
+}
+
+.ac-topmenu .dropdown-item:hover {
+	background: #F2F3F5;
+	color: #165DFF;
+}
+
+.ac-topmenu .dropdown-item:hover .bi {
+	color: #165DFF;
+}
+
+.ac-topmenu__balance {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	padding: 8px 16px;
+	color: #86909C;
+	font-size: 12px;
+	line-height: 20px;
+}
+
+.ac-topmenu__balance .bi {
+	flex: 0 0 auto;
+	width: 16px;
+	color: #86909C;
+	font-size: 14px;
+	text-align: center;
+}
+
+.ac-topmenu__balance b {
+	margin-left: auto;
+	color: #1D2129;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.ac-topmenu__badge {
+	margin-left: auto;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: #F53F3F;
+	color: #fff;
+	font-size: 10px;
+	font-style: normal;
+	line-height: 16px;
+}
+
+.ac-topmenu .dropdown-divider {
+	margin: 4px 0;
+	border-color: #F2F3F5;
+}
+
+.ac-topmenu__logout {
+	color: #D54941 !important;
+}
+
+.ac-topmenu__logout .bi {
+	color: #D54941 !important;
+}
+
+.ac-topmenu__logout:hover {
+	background: #FFF1F0 !important;
+	color: #D54941 !important;
+}
+
+.ac-topmenu__logout:hover .bi {
+	color: #D54941 !important;
+}

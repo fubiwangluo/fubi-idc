@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
+	<defs>
+		<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#f7f8fa"/>
+			<stop offset=".5" stop-color="#eef1f5"/>
+			<stop offset="1" stop-color="#e3e8ee"/>
+		</linearGradient>
+		<linearGradient id="panelA" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#ffffff" stop-opacity=".78"/>
+			<stop offset=".55" stop-color="#ffffff" stop-opacity=".30"/>
+			<stop offset="1" stop-color="#ffffff" stop-opacity=".06"/>
+		</linearGradient>
+		<linearGradient id="panelB" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#ffffff" stop-opacity=".5"/>
+			<stop offset="1" stop-color="#eef2f7" stop-opacity=".08"/>
+		</linearGradient>
+		<linearGradient id="panelC" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#ffffff" stop-opacity=".66"/>
+			<stop offset="1" stop-color="#ffffff" stop-opacity=".12"/>
+		</linearGradient>
+		<linearGradient id="cubeTop" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#e6f0ff" stop-opacity=".95"/>
+			<stop offset="1" stop-color="#a9c8ff" stop-opacity=".7"/>
+		</linearGradient>
+		<linearGradient id="cubeLeft" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#9cc0ff" stop-opacity=".55"/>
+			<stop offset="1" stop-color="#679dff" stop-opacity=".32"/>
+		</linearGradient>
+		<linearGradient id="cubeRight" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#4c86f7" stop-opacity=".48"/>
+			<stop offset="1" stop-color="#2f63d6" stop-opacity=".3"/>
+		</linearGradient>
+		<radialGradient id="glow" cx=".5" cy=".5" r=".5">
+			<stop offset="0" stop-color="#8fb6ff" stop-opacity=".34"/>
+			<stop offset="1" stop-color="#8fb6ff" stop-opacity="0"/>
+		</radialGradient>
+		<filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+			<feGaussianBlur stdDeviation="22"/>
+		</filter>
+	</defs>
+
+	<rect width="1920" height="1080" fill="url(#sky)"/>
+
+	<!-- 远处的斜向玻璃板 -->
+	<polygon points="1160,-140 1920,90 1920,560 1350,400" fill="url(#panelB)"/>
+	<polygon points="1010,-60 1400,-190 1770,700 1250,860" fill="url(#panelA)" opacity=".55"/>
+
+	<!-- 右侧高立柱 -->
+	<polygon points="1440,-80 1600,-130 1680,730 1510,820" fill="url(#panelC)"/>
+	<polygon points="1600,-130 1690,-60 1760,760 1680,730" fill="#edf1f7" opacity=".45"/>
+	<polygon points="1510,820 1680,730 1760,760 1580,860" fill="#ffffff" opacity=".34"/>
+
+	<!-- 中右侧次级板 -->
+	<polygon points="1700,180 1810,140 1850,700 1730,760" fill="#ffffff" opacity=".28"/>
+	<polygon points="1700,180 1730,760 1690,750 1660,220" fill="#ffffff" opacity=".42"/>
+
+	<!-- 右下平台 -->
+	<polygon points="980,900 1920,610 1920,1080 820,1080" fill="url(#panelC)" opacity=".5"/>
+	<polygon points="1180,980 1700,800 1920,870 1400,1080" fill="#ffffff" opacity=".24"/>
+
+	<!-- 蓝色光晕与玻璃立方体 -->
+	<ellipse cx="1560" cy="870" rx="330" ry="250" fill="url(#glow)"/>
+	<ellipse cx="1620" cy="900" rx="180" ry="130" fill="url(#glow)" opacity=".8" filter="url(#soft)"/>
+
+	<!-- 大方块 -->
+	<g transform="translate(450 330) scale(.72)" opacity=".82">
+		<polygon points="1510,700 1600,745 1510,790 1420,745" fill="url(#cubeTop)"/>
+		<polygon points="1420,745 1510,790 1510,880 1420,835" fill="url(#cubeLeft)"/>
+		<polygon points="1510,790 1600,745 1600,835 1510,880" fill="url(#cubeRight)"/>
+		<polyline points="1420,745 1510,700 1600,745 1510,790 1420,745" fill="none" stroke="#ffffff" stroke-opacity=".72" stroke-width="1.2"/>
+		<line x1="1510" y1="790" x2="1510" y2="880" stroke="#ffffff" stroke-opacity=".35" stroke-width="1"/>
+	</g>
+
+	<!-- 小方块 -->
+	<g transform="translate(700 400) scale(.55)" opacity=".75">
+		<polygon points="1660,830 1720,860 1660,890 1600,860" fill="url(#cubeTop)" opacity=".9"/>
+		<polygon points="1600,860 1660,890 1660,940 1600,910" fill="url(#cubeLeft)" opacity=".9"/>
+		<polygon points="1660,890 1720,860 1720,910 1660,940" fill="url(#cubeRight)" opacity=".9"/>
+		<polyline points="1600,860 1660,830 1720,860 1660,890 1600,860" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="1"/>
+	</g>
+
+	<!-- 左下方块 -->
+	<g transform="translate(690 480) scale(.55)" opacity=".7">
+		<polygon points="1380,900 1450,935 1380,970 1310,935" fill="url(#cubeTop)"/>
+		<polygon points="1310,935 1380,970 1380,1030 1310,995" fill="url(#cubeLeft)"/>
+		<polygon points="1380,970 1450,935 1450,995 1380,1030" fill="url(#cubeRight)"/>
+		<polyline points="1310,935 1380,900 1450,935 1380,970 1310,935" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="1"/>
+	</g>
+
+	<!-- 右上悬浮小方块 -->
+	<g opacity=".4">
+		<polygon points="1790,150 1826,168 1790,186 1754,168" fill="url(#cubeTop)"/>
+		<polygon points="1754,168 1790,186 1790,220 1754,202" fill="url(#cubeLeft)"/>
+		<polygon points="1790,186 1826,168 1826,202 1790,220" fill="url(#cubeRight)"/>
+	</g>
+
+	<!-- 极淡的结构线 -->
+	<g stroke="#ffffff" stroke-opacity=".35" stroke-width="1">
+		<line x1="0" y1="700" x2="960" y2="470"/>
+		<line x1="0" y1="880" x2="820" y2="680"/>
+		<line x1="120" y1="0" x2="760" y2="420"/>
+	</g>
+	<g stroke="#ccd3dc" stroke-opacity=".22" stroke-width="1">
+		<line x1="0" y1="560" x2="1920" y2="250"/>
+		<line x1="0" y1="760" x2="1920" y2="450"/>
+	</g>
+</svg>
