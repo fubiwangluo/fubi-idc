@@ -80,14 +80,14 @@
 - MySQL 5.7 / 8.0（utf8mb4）
 - 原生 PHP 模板 + Bootstrap 5
 - 无前端构建步骤，`public/assets` 已包含静态资源
-- Composer 管理 PHP 依赖
+- 依赖已随仓库提供 `vendor/`，可选 Composer 更新
 
 ## 环境要求
 
 - PHP >= 8.2，扩展：`pdo_mysql`、`mbstring`、`openssl`、`fileinfo`、`curl`、`json`、`gd`、`zip`
 - MySQL 5.7+ 或 8.0+
 - Nginx（推荐）或 Apache
-- Composer 2
+- Composer 2（可选，仅二次开发更新依赖时使用）
 
 ## 宝塔面板安装（推荐）
 
