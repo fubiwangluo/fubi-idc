@@ -18,6 +18,8 @@ $mode           = isset( $mode ) && in_array( $mode, array( 'login', 'register',
 $registerContent = isset( $register_content ) ? (string) $register_content : '';
 $dual           = '' !== $registerContent && 'single' !== $mode;
 $is_reg         = 'register' === $mode;
+$authTheme      = setting( 'auth_theme', 'farm' );
+$isBrand        = 'brand' === $authTheme;
 ?><!doctype html>
 <html lang="zh-CN">
 <head>
@@ -30,11 +32,12 @@ $is_reg         = 'register' === $mode;
 	<meta name="api-base" content="<?php echo e( fubi_url( 'api' ) ); ?>">
 	<link rel="icon" href="<?php echo fubi_url( 'favicon.ico' ); ?>">
 	<link rel="stylesheet" href="<?php echo asset_v( 'css/site-v2.css' ); ?>">
-	<link rel="stylesheet" href="<?php echo asset_v( 'css/auth-v2.css' ); ?>">
+	<link rel="stylesheet" href="<?php echo asset_v( $isBrand ? 'css/auth-brand.css' : 'css/auth-v2.css' ); ?>">
 </head>
-<body class="auth-page auth-page--v2" data-auth-initial="<?php echo e( $initial_tab ?? 'email' ); ?>" data-auth-mode="<?php echo e( $mode ); ?>"
+<body class="auth-page auth-page--v2 <?php echo $isBrand ? 'auth-theme-brand' : 'auth-theme-farm'; ?>" data-auth-initial="<?php echo e( $initial_tab ?? 'email' ); ?>" data-auth-mode="<?php echo e( $mode ); ?>"
 	data-mode-url-login="<?php echo e( fubi_url( 'login' ) ); ?>" data-mode-url-register="<?php echo e( fubi_url( 'register' ) ); ?>">
 
+<?php if ( ! $isBrand ) : ?>
 <div class="auth-bg" aria-hidden="true">
 	<span class="auth-bg__sun"></span>
 	<span class="auth-bg__cloud auth-bg__cloud--a"></span>
@@ -182,9 +185,17 @@ $is_reg         = 'register' === $mode;
 		</svg>
 	</span>
 </div>
+<?php else : ?>
+<div class="auth-bg" aria-hidden="true">
+	<span class="auth-bg__blob auth-bg__blob--a"></span>
+	<span class="auth-bg__blob auth-bg__blob--b"></span>
+	<span class="auth-bg__grid"></span>
+</div>
+<?php endif; ?>
 
 <main class="auth-stage">
 	<section class="auth-card">
+		<?php if ( ! $isBrand ) : ?>
 		<aside class="auth-visual">
 			<svg class="auth-visual__scene" viewBox="0 0 400 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
 				<defs>
@@ -324,8 +335,50 @@ $is_reg         = 'register' === $mode;
 				<span class="auth-visual__badge"><i aria-hidden="true"></i>安全加密 · 稳定可靠</span>
 			</div>
 		</aside>
+		<?php else : ?>
+		<aside class="auth-visual">
+			<div class="auth-visual__deco" aria-hidden="true">
+				<span class="auth-visual__orb auth-visual__orb--a"></span>
+				<span class="auth-visual__orb auth-visual__orb--b"></span>
+				<span class="auth-visual__grid"></span>
+			</div>
+
+			<a class="auth-logo-chip" href="<?php echo fubi_url(); ?>" aria-label="<?php echo e( $brand ); ?>">
+				<?php if ( '' !== trim( (string) $logo ) ) : ?>
+					<img src="<?php echo e( link_url( $logo ) ); ?>" alt="<?php echo e( $brand ); ?>">
+				<?php else : ?>
+					<span class="auth-logo-chip__mark"><?php echo e( mb_substr( $brand, 0, 1 ) ); ?></span>
+					<span class="auth-logo-chip__text"><?php echo e( $brand ); ?></span>
+				<?php endif; ?>
+			</a>
+
+			<div class="auth-visual__body">
+				<p class="auth-visual__eyebrow"><?php echo e( $slogan ); ?></p>
+				<h2 class="auth-visual__headline">专业云计算<br>一站式上云新体验</h2>
+				<ul class="auth-visual__list">
+					<li>
+						<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+						云服务器 / 虚拟主机 / 独立服务器，按需开通
+					</li>
+					<li>
+						<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+						余额支付，账单与续费一目了然
+					</li>
+					<li>
+						<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+						7×24 小时技术支持，服务有保障
+					</li>
+				</ul>
+			</div>
+
+			<div class="auth-visual__foot">
+				<span class="auth-visual__badge"><i aria-hidden="true"></i>安全加密 · 稳定可靠</span>
+			</div>
+		</aside>
+		<?php endif; ?>
 
 		<div class="auth-form-side">
+			<?php if ( ! $isBrand ) : ?>
 			<span class="auth-form-deco auth-form-deco--leaf" aria-hidden="true">
 				<svg viewBox="0 0 120 120">
 					<path d="M18 108 C44 78 66 52 104 22" fill="none" stroke="#8CBF6E" stroke-width="2.4" stroke-linecap="round"/>
@@ -335,6 +388,7 @@ $is_reg         = 'register' === $mode;
 					<path d="M36 90 C28 88 22 92 20 100 C30 102 38 98 36 90Z" fill="#CDEBB6"/>
 				</svg>
 			</span>
+			<?php endif; ?>
 			<?php if ( ! $dual ) : ?>
 				<div class="auth-card__head">
 					<h1 class="auth-title"><?php echo e( $page ); ?></h1>
@@ -351,14 +405,27 @@ $is_reg         = 'register' === $mode;
 				</div>
 
 				<div class="auth-mode-panel<?php echo $is_reg ? '' : ' is-active'; ?>" data-auth-mode-panel="login">
+					<?php if ( $isBrand ) : ?>
+						<div class="auth-card__head">
+							<h1 class="auth-title">欢迎登录</h1>
+							<p class="auth-subtitle">登录后继续管理您的云产品与服务</p>
+						</div>
+					<?php endif; ?>
 					<?php echo $content; ?>
 				</div>
 
 				<div class="auth-mode-panel<?php echo $is_reg ? ' is-active' : ''; ?>" data-auth-mode-panel="register">
+					<?php if ( $isBrand ) : ?>
+						<div class="auth-card__head">
+							<h1 class="auth-title">创建账号</h1>
+							<p class="auth-subtitle">注册后即可购买云产品并管理您的服务</p>
+						</div>
+					<?php endif; ?>
 					<?php echo $registerContent; ?>
 				</div>
 			<?php endif; ?>
 
+			<?php if ( ! $isBrand ) : ?>
 			<span class="auth-form-deco auth-form-deco--grass" aria-hidden="true">
 				<svg viewBox="0 0 140 60">
 					<path d="M8 58 C10 38 18 26 26 18" stroke="#7FBF5F" stroke-width="3" fill="none" stroke-linecap="round"/>
@@ -368,6 +435,7 @@ $is_reg         = 'register' === $mode;
 					<circle cx="74" cy="56" r="3" fill="#FFB3C7"/>
 				</svg>
 			</span>
+			<?php endif; ?>
 		</div>
 	</section>
 

@@ -17,12 +17,49 @@ $phoneLogin = '1' === $v( 'phone_login_enabled', '0' );
 $phoneReg   = '1' === $v( 'phone_register_enabled', '0' );
 $wechatOn   = '1' === $v( 'wechat_enabled', '0' );
 $wechatAuto = '1' === $v( 'wechat_auto_register', '0' );
+$authTheme  = $v( 'auth_theme', 'farm' );
 ?>
 <?php include __DIR__ . '/partials/auth-settings-tabs.php'; ?>
 
 <form method="post" action="<?php echo fubi_url( 'admin/settings/auth' ); ?>">
 	<?php echo admin_csrf_field(); ?>
 	<input type="hidden" name="action" value="save">
+
+	<div class="admin-card">
+		<div class="admin-card__head">
+			<div>
+				<h3 class="admin-card__title">登录页样式</h3>
+				<p class="admin-card__desc">选择前台登录 / 注册页面的视觉风格，保存后立即生效。</p>
+			</div>
+		</div>
+
+		<div class="row g-3">
+			<div class="col-md-6">
+				<label class="border rounded-3 p-3 d-block h-100" style="cursor:pointer">
+					<div class="form-check">
+						<input class="form-check-input" type="radio" name="auth_theme" value="farm" id="auth_theme_farm" <?php echo 'brand' !== $authTheme ? 'checked' : ''; ?>>
+						<label class="form-check-label fw-semibold" for="auth_theme_farm">农场风</label>
+					</div>
+					<div class="text-muted small mt-2">清新农场场景、风车与草地装饰，绿色配色，适合偏轻松的品牌形象。</div>
+				</label>
+			</div>
+			<div class="col-md-6">
+				<label class="border rounded-3 p-3 d-block h-100" style="cursor:pointer">
+					<div class="form-check">
+						<input class="form-check-input" type="radio" name="auth_theme" value="brand" id="auth_theme_brand" <?php echo 'brand' === $authTheme ? 'checked' : ''; ?>>
+						<label class="form-check-label fw-semibold" for="auth_theme_brand">品牌分栏</label>
+					</div>
+					<div class="text-muted small mt-2">左侧深蓝品牌介绍栏，右侧白色表单，蓝色科技风，适合企业化、云服务品牌。</div>
+				</label>
+			</div>
+		</div>
+
+		<div class="admin-card__foot d-flex flex-wrap gap-3 align-items-center">
+			<span class="text-muted small">保存后可打开前台查看：</span>
+			<a class="btn btn-sm btn-light" href="<?php echo fubi_url( 'login' ); ?>" target="_blank" rel="noopener">预览登录页</a>
+			<a class="btn btn-sm btn-light" href="<?php echo fubi_url( 'register' ); ?>" target="_blank" rel="noopener">预览注册页</a>
+		</div>
+	</div>
 
 	<div class="admin-card">
 		<div class="admin-card__head">

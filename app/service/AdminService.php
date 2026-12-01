@@ -1189,6 +1189,7 @@ class AdminService
     public function authSettings(): array
     {
         $defaults = [
+            'auth_theme'             => 'farm',
             'email_login_enabled'    => '1',
             'email_register_enabled' => '1',
             'phone_login_enabled'    => '0',
@@ -1222,6 +1223,7 @@ class AdminService
         }
 
         foreach ([
+            'auth_theme'             => in_array((string) ($input['auth_theme'] ?? ''), ['farm', 'brand'], true) ? (string) $input['auth_theme'] : 'farm',
             'email_login_enabled'    => !empty($input['email_login_enabled']) ? '1' : '0',
             'email_register_enabled' => !empty($input['email_register_enabled']) ? '1' : '0',
             'phone_login_enabled'    => !empty($input['phone_login_enabled']) ? '1' : '0',

@@ -60,6 +60,7 @@ class ViewService
             'slogan'       => $this->settings->get('brand_slogan', (string) config('fubi.site.slogan')),
             'logo'         => $this->settings->get('logo'),
             'icp'          => $this->settings->get('icp'),
+            'auth_theme'   => $this->settings->get('auth_theme', 'farm'),
         ], $data));
     }
 
