@@ -7,12 +7,10 @@
  * @var array $config
  * @var array $products
  * @var array $articles
- * @var array $groupMap
  */
 $config = $config ?? app( \app\service\HomeClassicService::class )->get();
 $slides = $config['hero']['slides'] ?? array();
 $quickCards = $config['quick_cards'] ?? array();
-$productSection = $config['products'] ?? array();
 $solutions = $config['solutions'] ?? array();
 $why = $config['why'] ?? array();
 $infra = $config['infra'] ?? array();
@@ -22,7 +20,6 @@ $support = $config['support'] ?? array();
 $cta = $config['cta'] ?? array();
 $products = $products ?? array();
 $articles = $articles ?? array();
-$groupMap = $groupMap ?? array();
 
 $allCats = product_cats();
 $productCats = array_values( array_unique( array_filter( array_map( static function ( $p ) {
@@ -44,21 +41,6 @@ $articleExcerpt = static function ( array $article ): string {
 		$text = trim( strip_tags( (string) ( $article['content'] ?? '' ) ) );
 	}
 	return mb_substr( preg_replace( '/\s+/u', ' ', $text ) ?: '', 0, 100 );
-};
-$productDesc = static function ( array $product ): string {
-	$text = trim( (string) ( $product['description'] ?? '' ) );
-	$line = preg_split( '/\r?\n/u', $text )[0] ?? '';
-	return mb_substr( trim( $line ), 0, 72 );
-};
-$productSpecs = static function ( array $product ): array {
-	$rows = array();
-	foreach ( array_filter( array_map( 'trim', explode( ',', (string) ( $product['specs'] ?? '' ) ) ) ) as $spec ) {
-		$parts = preg_split( '/[：:]/u', $spec, 2 );
-		$rows[] = count( $parts ) === 2
-			? array( 'label' => trim( $parts[0] ), 'value' => trim( $parts[1] ) )
-			: array( 'label' => '', 'value' => trim( $spec ) );
-	}
-	return array_slice( $rows, 0, 6 );
 };
 $featured = $articles[0] ?? null;
 $articleList = array_slice( $articles, 1, 5 );
@@ -122,71 +104,50 @@ $articleList = array_slice( $articles, 1, 5 );
 		</div>
 	</section>
 
-	<!-- 产品与服务 -->
-	<section class="hc-section" id="products">
-		<div class="hc-container">
-			<header class="hc-section__head">
-				<div>
-					<span class="hc-eyebrow"><?php echo e( $productSection['eyebrow'] ?? '' ); ?></span>
-					<h2 class="hc-section__title"><?php echo e( $productSection['title'] ?? '' ); ?></h2>
-					<p class="hc-section__desc"><?php echo e( $productSection['description'] ?? '' ); ?></p>
-				</div>
-				<a class="hc-link" href="<?php echo fubi_url( 'product' ); ?>">查看全部产品 <i class="bi bi-arrow-right"></i></a>
-			</header>
+	<!-- 产品与服务（保留经典首页原版结构与商品列表） -->
+	<section class="fubi-section" id="products" style="padding-top:8px">
+		<div class="fubi-container">
+			<div class="fubi-sktitle">
+				<h2 class="fubi-sktitle__title">提供企业一站式产品与服务</h2>
+			</div>
 
-			<?php if ( $products ) : ?>
-				<?php if ( $cats ) : ?>
-					<div class="hc-tabs" data-hc-tabs>
-						<?php $first = true; ?>
-						<?php foreach ( $cats as $ck => $cl ) : ?>
-							<button class="hc-tab<?php echo $first ? ' is-active' : ''; ?>" type="button" data-hc-tab="<?php echo e( $ck ); ?>"><?php echo e( $cl ); ?></button>
-							<?php $first = false; ?>
-						<?php endforeach; ?>
-					</div>
-				<?php endif; ?>
+			<div class="fubi-catrow" data-product-tabs>
+				<?php $first = true; ?>
+				<?php foreach ( $cats as $ck => $cl ) : ?>
+					<button type="button" class="fubi-cat<?php echo $first ? ' is-active' : ''; ?>" data-product-group="<?php echo e( $ck ); ?>">
+						<span class="fubi-cat__name"><?php echo e( $cl ); ?></span>
+					</button>
+					<?php $first = false; ?>
+				<?php endforeach; ?>
+			</div>
 
-				<div class="hc-product-grid" data-hc-grid>
-					<?php foreach ( $products as $p ) : ?>
-						<?php
-						$stock = (int) ( $p['stock'] ?? -1 );
-						$soldOut = 0 === $stock;
-						$groupName = $groupMap[ (int) ( $p['group_id'] ?? 0 ) ] ?? ( $allCats[ $p['cat'] ?? '' ] ?? '' );
-						$badge = trim( (string) ( $p['badge'] ?? '' ) );
-						$badgeClass = preg_match( '/热销|推荐/u', $badge ) ? ' is-hot' : ( preg_match( '/高防|旗舰/u', $badge ) ? ' is-strong' : '' );
-						$price = '' !== (string) ( $p['price_label'] ?? '' ) ? (string) $p['price_label'] : number_format( (float) ( $p['price'] ?? 0 ), 2 );
-						?>
-						<article class="hc-product<?php echo $soldOut ? ' is-soldout' : ''; ?>" data-hc-group="<?php echo e( $p['cat'] ?? '' ); ?>">
-							<div class="hc-product__top">
-								<span class="hc-product__group"><?php echo e( $groupName ); ?></span>
-								<?php if ( '' !== $badge ) : ?>
-									<span class="hc-product__badge<?php echo e( $badgeClass ); ?>"><?php echo e( $badge ); ?></span>
-								<?php endif; ?>
-							</div>
-							<h3 class="hc-product__name"><?php echo e( $p['name'] ?? '' ); ?></h3>
-							<p class="hc-product__desc"><?php echo e( $productDesc( $p ) ); ?></p>
-							<?php $specs = $productSpecs( $p ); ?>
-							<?php if ( $specs ) : ?>
-								<dl class="hc-specs">
-									<?php foreach ( $specs as $spec ) : ?>
-										<div><dt><?php echo e( $spec['label'] ?: '规格' ); ?></dt><dd><?php echo e( $spec['value'] ); ?></dd></div>
-									<?php endforeach; ?>
-								</dl>
+			<div class="fubi-grid fubi-grid--3 fubi-prodgrid" data-product-grid>
+				<?php foreach ( $products as $p ) : ?>
+					<div class="fubi-prodcell" data-group="<?php echo e( $p['cat'] ); ?>">
+						<article class="fubi-prod">
+							<?php if ( $p['badge'] ) : ?>
+								<span class="fubi-prod__ribbon<?php echo $p['badge_type'] ? ' fubi-prod__ribbon--' . e( $p['badge_type'] ) : ''; ?>"><span><?php echo e( $p['badge'] ); ?></span></span>
 							<?php endif; ?>
-							<div class="hc-product__foot">
-								<div class="hc-price">
-									<small>¥</small><strong><?php echo e( $price ); ?></strong><span><?php echo e( $p['unit'] ?: '元/月起' ); ?></span>
-								</div>
-								<?php if ( $soldOut ) : ?>
-									<span class="hc-btn hc-btn--disabled">已售罄</span>
-								<?php else : ?>
-									<a class="hc-btn hc-btn--primary hc-btn--sm" href="<?php echo fubi_url( 'product' ); ?>">立即选购</a>
-								<?php endif; ?>
+							<div class="fubi-prod__head">
+								<?php if ( $p['flag'] ) : ?><span class="fubi-prod__flag"><?php echo e( $p['flag'] ); ?></span><?php endif; ?>
+								<span class="fubi-prod__name"><?php echo e( $p['name'] ); ?></span>
+								<?php if ( $p['label'] ) : ?><span class="fubi-prod__label"><?php echo e( $p['label'] ); ?></span><?php endif; ?>
+							</div>
+							<p class="fubi-prod__desc"><?php echo e( $p['description'] ); ?></p>
+							<?php $specs = array_filter( array_map( 'trim', explode( ',', (string) $p['specs'] ) ) ); ?>
+							<?php if ( $specs ) : ?>
+								<div class="fubi-prod__tags"><?php foreach ( $specs as $sp ) : ?><span><?php echo e( $sp ); ?></span><?php endforeach; ?></div>
+							<?php endif; ?>
+							<div class="fubi-prod__bottom">
+								<div class="fubi-prod__price"><span class="fubi-prod__cur">&yen;</span><span class="fubi-prod__num"><?php echo e( '' !== $p['price_label'] ? $p['price_label'] : number_format( (float) $p['price'], 2 ) ); ?></span><span class="fubi-prod__unit"><?php echo e( $p['unit'] ); ?></span></div>
+								<a class="fubi-prod__btn" href="<?php echo fubi_url( 'product' ); ?>">立即选购</a>
 							</div>
 						</article>
-					<?php endforeach; ?>
-				</div>
-			<?php else : ?>
-				<p class="hc-empty">暂无可售商品。</p>
+					</div>
+				<?php endforeach; ?>
+			</div>
+			<?php if ( empty( $products ) ) : ?>
+				<p class="fubi-muted" style="text-align:center;padding:24px 0">暂无可售商品。</p>
 			<?php endif; ?>
 		</div>
 	</section>
@@ -367,26 +328,3 @@ $articleList = array_slice( $articles, 1, 5 );
 		</div>
 	</section>
 </main>
-
-<script>
-(function () {
-	var tabs = document.querySelectorAll('[data-hc-tab]');
-	var cards = document.querySelectorAll('[data-hc-group]');
-	if (tabs.length && cards.length) {
-		function filter(group) {
-			for (var i = 0; i < cards.length; i++) {
-				cards[i].style.display = cards[i].getAttribute('data-hc-group') === group ? '' : 'none';
-			}
-		}
-		Array.prototype.forEach.call(tabs, function (tab) {
-			tab.addEventListener('click', function () {
-				Array.prototype.forEach.call(tabs, function (t) { t.classList.remove('is-active'); });
-				tab.classList.add('is-active');
-				filter(tab.getAttribute('data-hc-tab'));
-			});
-		});
-		var active = document.querySelector('[data-hc-tab].is-active');
-		if (active) { filter(active.getAttribute('data-hc-tab')); }
-	}
-})();
-</script>

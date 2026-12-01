@@ -131,10 +131,15 @@ $heading = static function ( string $key, string $title ) use ( $c ) : void {
 		<summary class="admin-card__head" style="cursor:pointer;list-style:none">
 			<div>
 				<h3 class="admin-card__title">产品与服务区块</h3>
-				<p class="admin-card__desc">商品卡片本身来自商品库，这里只编辑区块标题和描述。</p>
+				<p class="admin-card__desc">保留经典首页原版布局和商品列表，商品卡片来自商品库。</p>
 			</div>
 		</summary>
-		<div class="p-3"><?php $heading( 'products', '产品与服务' ); ?></div>
+		<div class="p-3">
+			<div class="alert alert-light border py-2 small mb-0">
+				这个区块沿用经典首页原版结构，保存本页不会删除或覆盖商品。商品名称、配置、价格和上下架请到
+				<a href="<?php echo fubi_url( 'admin/products' ); ?>">商品管理</a> 修改，首页会自动同步。
+			</div>
+		</div>
 	</details>
 
 	<details class="admin-card" open>

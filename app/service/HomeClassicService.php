@@ -65,11 +65,6 @@ class HomeClassicService
                 ['icon' => 'bi-gift', 'title' => '推广返佣', 'description' => '邀请好友获得返佣', 'url' => 'account/referral'],
                 ['icon' => 'bi-cpu', 'title' => '弹性计算', 'description' => '按需配置，灵活管理', 'url' => 'product'],
             ],
-            'products' => [
-                'eyebrow'     => '产品与服务',
-                'title'       => '为企业提供稳定、可扩展的云产品',
-                'description' => '从入门建站到高防、跨境与高性能计算，按业务阶段选择合适的配置。',
-            ],
             'solutions' => [
                 'eyebrow'     => '解决方案',
                 'title'       => '面向真实业务场景的落地方案',
@@ -191,14 +186,12 @@ class HomeClassicService
             ];
         }
 
-        foreach (['products', 'news'] as $key) {
-            $s = is_array($input[$key] ?? null) ? $input[$key] : [];
-            $config[$key] = [
-                'eyebrow'     => $this->text($s['eyebrow'] ?? $d[$key]['eyebrow'], 40),
-                'title'       => $this->text($s['title'] ?? $d[$key]['title'], 120),
-                'description' => $this->text($s['description'] ?? $d[$key]['description'], 300),
-            ];
-        }
+        $s = is_array($input['news'] ?? null) ? $input['news'] : [];
+        $config['news'] = [
+            'eyebrow'     => $this->text($s['eyebrow'] ?? $d['news']['eyebrow'], 40),
+            'title'       => $this->text($s['title'] ?? $d['news']['title'], 120),
+            'description' => $this->text($s['description'] ?? $d['news']['description'], 300),
+        ];
 
         foreach (['solutions', 'why'] as $key) {
             $s = is_array($input[$key] ?? null) ? $input[$key] : [];
