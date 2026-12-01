@@ -2,10 +2,9 @@
 /**
  * 经典企业首页。
  *
- * 内容来自 HomeClassicService::get()，商品和资讯来自数据库。
+ * 内容来自 HomeClassicService::get()，资讯来自数据库。
  *
  * @var array $config
- * @var array $products
  * @var array $articles
  */
 $config = $config ?? app( \app\service\HomeClassicService::class )->get();
@@ -18,17 +17,7 @@ $partners = $config['partners'] ?? array();
 $newsSection = $config['news'] ?? array();
 $support = $config['support'] ?? array();
 $cta = $config['cta'] ?? array();
-$products = $products ?? array();
 $articles = $articles ?? array();
-
-$allCats = product_cats();
-$productCats = array_values( array_unique( array_filter( array_map( static function ( $p ) {
-	return (string) ( $p['cat'] ?? '' );
-}, $products ) ) ) );
-$cats = $productCats ? array_intersect_key( $allCats, array_flip( $productCats ) ) : $allCats;
-if ( ! $cats ) {
-	$cats = $allCats;
-}
 
 $catLabels = array( 'news' => '新闻资讯', 'announcement' => '网站公告' );
 $coverUrl = static function ( array $article ): string {
@@ -63,7 +52,7 @@ $articleList = array_slice( $articles, 1, 5 );
 						<h1 class="fubi-hero__title"><?php echo e( $slide['title'] ?? '' ); ?></h1>
 						<p class="fubi-hero__desc"><?php echo e( $slide['description'] ?? '' ); ?></p>
 						<div class="fubi-hero__actions">
-							<a class="fubi-btn fubi-btn--primary fubi-btn--lg" href="<?php echo e( link_url( $slide['url'] ?: '#products' ) ); ?>">
+							<a class="fubi-btn fubi-btn--primary fubi-btn--lg" href="<?php echo e( link_url( $slide['url'] ?: 'product' ) ); ?>">
 								<?php echo e( $slide['button'] ?: '立即选购' ); ?>
 							</a>
 						</div>
@@ -101,54 +90,6 @@ $articleList = array_slice( $articles, 1, 5 );
 					<i class="bi bi-arrow-up-right hc-quick__arrow"></i>
 				</a>
 			<?php endforeach; ?>
-		</div>
-	</section>
-
-	<!-- 产品与服务（保留经典首页原版结构与商品列表） -->
-	<section class="fubi-section" id="products" style="padding-top:8px">
-		<div class="fubi-container">
-			<div class="fubi-sktitle">
-				<h2 class="fubi-sktitle__title">提供企业一站式产品与服务</h2>
-			</div>
-
-			<div class="fubi-catrow" data-product-tabs>
-				<?php $first = true; ?>
-				<?php foreach ( $cats as $ck => $cl ) : ?>
-					<button type="button" class="fubi-cat<?php echo $first ? ' is-active' : ''; ?>" data-product-group="<?php echo e( $ck ); ?>">
-						<span class="fubi-cat__name"><?php echo e( $cl ); ?></span>
-					</button>
-					<?php $first = false; ?>
-				<?php endforeach; ?>
-			</div>
-
-			<div class="fubi-grid fubi-grid--3 fubi-prodgrid" data-product-grid>
-				<?php foreach ( $products as $p ) : ?>
-					<div class="fubi-prodcell" data-group="<?php echo e( $p['cat'] ); ?>">
-						<article class="fubi-prod">
-							<?php if ( $p['badge'] ) : ?>
-								<span class="fubi-prod__ribbon<?php echo $p['badge_type'] ? ' fubi-prod__ribbon--' . e( $p['badge_type'] ) : ''; ?>"><span><?php echo e( $p['badge'] ); ?></span></span>
-							<?php endif; ?>
-							<div class="fubi-prod__head">
-								<?php if ( $p['flag'] ) : ?><span class="fubi-prod__flag"><?php echo e( $p['flag'] ); ?></span><?php endif; ?>
-								<span class="fubi-prod__name"><?php echo e( $p['name'] ); ?></span>
-								<?php if ( $p['label'] ) : ?><span class="fubi-prod__label"><?php echo e( $p['label'] ); ?></span><?php endif; ?>
-							</div>
-							<p class="fubi-prod__desc"><?php echo e( $p['description'] ); ?></p>
-							<?php $specs = array_filter( array_map( 'trim', explode( ',', (string) $p['specs'] ) ) ); ?>
-							<?php if ( $specs ) : ?>
-								<div class="fubi-prod__tags"><?php foreach ( $specs as $sp ) : ?><span><?php echo e( $sp ); ?></span><?php endforeach; ?></div>
-							<?php endif; ?>
-							<div class="fubi-prod__bottom">
-								<div class="fubi-prod__price"><span class="fubi-prod__cur">&yen;</span><span class="fubi-prod__num"><?php echo e( '' !== $p['price_label'] ? $p['price_label'] : number_format( (float) $p['price'], 2 ) ); ?></span><span class="fubi-prod__unit"><?php echo e( $p['unit'] ); ?></span></div>
-								<a class="fubi-prod__btn" href="<?php echo fubi_url( 'product' ); ?>">立即选购</a>
-							</div>
-						</article>
-					</div>
-				<?php endforeach; ?>
-			</div>
-			<?php if ( empty( $products ) ) : ?>
-				<p class="fubi-muted" style="text-align:center;padding:24px 0">暂无可售商品。</p>
-			<?php endif; ?>
 		</div>
 	</section>
 

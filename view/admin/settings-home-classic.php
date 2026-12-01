@@ -36,7 +36,7 @@ $heading = static function ( string $key, string $title ) use ( $c ) : void {
 </div>
 
 <div class="alert alert-light border py-2 small">
-	这里只影响「经典企业首页」；商品和资讯内容仍来自商品库、文章库。切换首页主题不会删除这些内容。
+	这里只影响「经典企业首页」；首页不展示商品列表，商品仍在产品页和商品管理中维护，资讯来自文章库。
 </div>
 
 <form method="post" action="<?php echo fubi_url( 'admin/settings/home-classic' ); ?>">
@@ -123,21 +123,6 @@ $heading = static function ( string $key, string $title ) use ( $c ) : void {
 						</div>
 					</div>
 				<?php endfor; ?>
-			</div>
-		</div>
-	</details>
-
-	<details class="admin-card" open>
-		<summary class="admin-card__head" style="cursor:pointer;list-style:none">
-			<div>
-				<h3 class="admin-card__title">产品与服务区块</h3>
-				<p class="admin-card__desc">保留经典首页原版布局和商品列表，商品卡片来自商品库。</p>
-			</div>
-		</summary>
-		<div class="p-3">
-			<div class="alert alert-light border py-2 small mb-0">
-				这个区块沿用经典首页原版结构，保存本页不会删除或覆盖商品。商品名称、配置、价格和上下架请到
-				<a href="<?php echo fubi_url( 'admin/products' ); ?>">商品管理</a> 修改，首页会自动同步。
 			</div>
 		</div>
 	</details>

@@ -5,8 +5,6 @@ namespace app\controller;
 
 use app\BaseController;
 use app\model\Article;
-use app\model\Product;
-use app\model\ProductGroup;
 use app\service\HomeClassicService;
 use think\Response;
 
@@ -18,12 +16,6 @@ class Home extends BaseController
 
         if ('classic' === $homeStyle) {
             $config = app(HomeClassicService::class)->get();
-            $slides = $config['hero']['slides'];
-            $products = Product::where('enabled', 1)
-                ->order('sort', 'asc')
-                ->order('id', 'asc')
-                ->select()
-                ->toArray();
             $articles = Article::whereIn('category', ['news', 'announcement'])
                 ->whereNotNull('published_at')
                 ->order('published_at', 'desc')
@@ -31,17 +23,10 @@ class Home extends BaseController
                 ->limit(20)
                 ->select()
                 ->toArray();
-            $groupMap = [];
-            foreach (ProductGroup::where('enabled', 1)->select()->toArray() as $g) {
-                $groupMap[(int) $g['id']] = trim((string) $g['local_name']) ?: (string) $g['name'];
-            }
 
             $content = view_render('home-classic', [
                 'config'   => $config,
-                'slides'   => $slides,
-                'products' => $products,
                 'articles' => $articles,
-                'groupMap' => $groupMap,
             ]);
 
             return response(view_render('site-layout', [
