@@ -33,6 +33,3 @@ window.addEventListener('DOMContentLoaded', function () {
 	ScrollTrigger.refresh();
 });
 </script>
-<?php if ( ! empty( $classic_home ) ) : ?>
-<script src="<?php echo asset_v( 'js/main.js' ); ?>" defer></script>
-<?php endif; ?>

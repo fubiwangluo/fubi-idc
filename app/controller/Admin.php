@@ -6,6 +6,7 @@ namespace app\controller;
 use app\BaseController;
 use app\service\AdminService;
 use app\service\AttachmentService;
+use app\service\HomeClassicService;
 use app\service\RbacService;
 use app\service\ProductSyncService;
 use app\service\RealnameService;
@@ -2120,6 +2121,32 @@ class Admin extends BaseController
         return $this->page('首页设置', 'settings-home', [
             'html'  => $settings->get('home_html', ''),
             'style' => $settings->get('home_style', 'custom'),
+        ], 'site-settings');
+    }
+
+    public function homeClassicSettings(): Response
+    {
+        if ($deny = $this->adminDenyUnless('settings.home', 'settings-home-classic')) {
+            return $deny;
+        }
+        $service = app(HomeClassicService::class);
+        if ($this->request->isPost()) {
+            if ($guard = $this->csrfGuard()) {
+                return $guard;
+            }
+            if ('reset' === (string) $this->request->post('action', 'save')) {
+                $service->reset();
+                $this->rbac->log('settings.home.classic.reset', 'settings', 0);
+                admin_flash('success', '经典首页内容已恢复默认。');
+            } else {
+                $service->save($this->request->post());
+                $this->rbac->log('settings.home.classic.save', 'settings', 0);
+                admin_flash('success', '经典首页内容已保存。');
+            }
+            return redirect_to('admin/settings/home-classic');
+        }
+        return $this->page('经典首页内容', 'settings-home-classic', [
+            'config' => $service->get(),
         ], 'site-settings');
     }
 

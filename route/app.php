@@ -200,6 +200,7 @@ Route::rule('admin/settings/footer', 'Admin/footerSettings', 'GET|POST')->middle
 Route::rule('admin/settings/notfound', 'Admin/notfoundSettings', 'GET|POST')->middleware(AdminAuth::class);
 Route::rule('admin/settings/nav', 'Admin/navSettings', 'GET|POST')->middleware(AdminAuth::class);
 Route::rule('admin/settings/home', 'Admin/homeSettings', 'GET|POST')->middleware(AdminAuth::class);
+Route::rule('admin/settings/home-classic', 'Admin/homeClassicSettings', 'GET|POST')->middleware(AdminAuth::class);
 Route::rule('admin/settings/legacy', 'Admin/legacyCleanup', 'GET|POST')->middleware(AdminAuth::class);
 Route::rule('admin/settings/payment', 'Admin/paymentSettings', 'GET|POST')->middleware(AdminAuth::class);
 Route::get('admin/plugins', 'Admin/plugins')->middleware(AdminAuth::class);

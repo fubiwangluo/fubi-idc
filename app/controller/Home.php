@@ -6,7 +6,8 @@ namespace app\controller;
 use app\BaseController;
 use app\model\Article;
 use app\model\Product;
-use think\facade\Db;
+use app\model\ProductGroup;
+use app\service\HomeClassicService;
 use think\Response;
 
 class Home extends BaseController
@@ -16,24 +17,8 @@ class Home extends BaseController
         $homeStyle = (string) setting('home_style', 'custom');
 
         if ('classic' === $homeStyle) {
-            $slides = Db::name('slides')
-                ->where('enabled', 1)
-                ->order('sort', 'asc')
-                ->order('id', 'asc')
-                ->select()
-                ->toArray();
-            if (empty($slides)) {
-                $slides = [[
-                    'title'       => '专业云计算 · 一站式上云新体验',
-                    'title_html'  => '专业云计算 · <span style="white-space:nowrap">一站式上云新体验</span>',
-                    'content'     => '云服务器 · 物理机 · CDN 加速',
-                    'label'       => '伏笔云 Fubi',
-                    'description' => '多地域节点，BGP 与 CN2 线路可选，支付后快速开通。',
-                    'btn'         => '立即选购',
-                    'url'         => 'product',
-                    'image'       => 'assets/images/sky/hero-1.jpg',
-                ]];
-            }
+            $config = app(HomeClassicService::class)->get();
+            $slides = $config['hero']['slides'];
             $products = Product::where('enabled', 1)
                 ->order('sort', 'asc')
                 ->order('id', 'asc')
@@ -46,11 +31,17 @@ class Home extends BaseController
                 ->limit(20)
                 ->select()
                 ->toArray();
+            $groupMap = [];
+            foreach (ProductGroup::where('enabled', 1)->select()->toArray() as $g) {
+                $groupMap[(int) $g['id']] = trim((string) $g['local_name']) ?: (string) $g['name'];
+            }
 
             $content = view_render('home-classic', [
+                'config'   => $config,
                 'slides'   => $slides,
                 'products' => $products,
                 'articles' => $articles,
+                'groupMap' => $groupMap,
             ]);
 
             return response(view_render('site-layout', [
