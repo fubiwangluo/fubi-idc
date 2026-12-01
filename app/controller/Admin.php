@@ -2111,12 +2111,15 @@ class Admin extends BaseController
             }
             $html = (string) $this->request->post('home_html', '');
             $settings->set('home_html', $html);
+            $style = (string) $this->request->post('home_style', 'custom');
+            $settings->set('home_style', in_array($style, ['classic', 'custom'], true) ? $style : 'custom');
             $this->rbac->log('settings.home.save', 'settings', 0);
-            admin_flash('success', '首页内容已保存。');
+            admin_flash('success', '首页设置已保存。');
             return redirect_to('admin/settings/home');
         }
         return $this->page('首页设置', 'settings-home', [
-            'html' => $settings->get('home_html', ''),
+            'html'  => $settings->get('home_html', ''),
+            'style' => $settings->get('home_style', 'custom'),
         ], 'site-settings');
     }
 

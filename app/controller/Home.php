@@ -5,12 +5,61 @@ namespace app\controller;
 
 use app\BaseController;
 use app\model\Article;
+use app\model\Product;
+use think\facade\Db;
 use think\Response;
 
 class Home extends BaseController
 {
     public function index(): Response
     {
+        $homeStyle = (string) setting('home_style', 'custom');
+
+        if ('classic' === $homeStyle) {
+            $slides = Db::name('slides')
+                ->where('enabled', 1)
+                ->order('sort', 'asc')
+                ->order('id', 'asc')
+                ->select()
+                ->toArray();
+            if (empty($slides)) {
+                $slides = [[
+                    'title'       => '专业云计算 · 一站式上云新体验',
+                    'title_html'  => '专业云计算 · <span style="white-space:nowrap">一站式上云新体验</span>',
+                    'content'     => '云服务器 · 物理机 · CDN 加速',
+                    'label'       => '伏笔云 Fubi',
+                    'description' => '多地域节点，BGP 与 CN2 线路可选，支付后快速开通。',
+                    'btn'         => '立即选购',
+                    'url'         => 'product',
+                    'image'       => 'assets/images/sky/hero-1.jpg',
+                ]];
+            }
+            $products = Product::where('enabled', 1)
+                ->order('sort', 'asc')
+                ->order('id', 'asc')
+                ->select()
+                ->toArray();
+            $articles = Article::whereIn('category', ['news', 'announcement'])
+                ->whereNotNull('published_at')
+                ->order('published_at', 'desc')
+                ->order('id', 'desc')
+                ->limit(20)
+                ->select()
+                ->toArray();
+
+            $content = view_render('home-classic', [
+                'slides'   => $slides,
+                'products' => $products,
+                'articles' => $articles,
+            ]);
+
+            return response(view_render('site-layout', [
+                'pageTitle'    => '首页',
+                'content'      => $content,
+                'classic_home' => true,
+            ]));
+        }
+
         $homeHtml = (string) setting('home_html', '');
 
         // 完整 HTML 文档由后台直接接管首页。

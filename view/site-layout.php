@@ -25,6 +25,9 @@ $pageTitle  = $pageTitle ?? $brand;
 	<link rel="stylesheet" href="<?php echo asset_v( 'vendor/bootstrap/5.3.3/bootstrap.min.css' ); ?>">
 	<link rel="stylesheet" href="<?php echo asset_v( 'vendor/bootstrap-icons/bootstrap-icons.min.css' ); ?>">
 	<?php include __DIR__ . '/partials/site-style.php'; ?>
+	<?php if ( ! empty( $classic_home ) ) : ?>
+		<link rel="stylesheet" href="<?php echo asset_v( 'css/home-classic.css' ); ?>">
+	<?php endif; ?>
 	<?php include __DIR__ . '/partials/site-assets.php'; ?>
 	<link rel="stylesheet" href="<?php echo asset_v( 'css/pay-modal.css' ); ?>">
 </head>

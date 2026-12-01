@@ -4,6 +4,8 @@
  */
 ?>
 <script src="<?php echo asset_v( 'vendor/bootstrap/5.3.3/bootstrap.bundle.min.js' ); ?>" defer></script>
+<script src="<?php echo asset_v( 'vendor/gsap/3.12.5/gsap.min.js' ); ?>" defer></script>
+<script src="<?php echo asset_v( 'vendor/gsap/3.12.5/ScrollTrigger.min.js' ); ?>" defer></script>
 <script>
 window.addEventListener('DOMContentLoaded', function () {
 	Array.prototype.forEach.call(document.querySelectorAll('.docs-tabs'), function (box) {
@@ -31,3 +33,6 @@ window.addEventListener('DOMContentLoaded', function () {
 	ScrollTrigger.refresh();
 });
 </script>
+<?php if ( ! empty( $classic_home ) ) : ?>
+<script src="<?php echo asset_v( 'js/main.js' ); ?>" defer></script>
+<?php endif; ?>
