@@ -1,0 +1,1719 @@
+:root {
+	/* 品牌主色(设计令牌基线) */
+	--fubi-primary: #0056ff;
+
+	/* 品牌蓝色阶 */
+	--fubi-blue-900: #002ed7;
+	--fubi-blue-700: #0042eb;
+	--fubi-blue-600: #0056ff;
+	--fubi-blue-500: #146aff;
+	--fubi-blue-400: #287eff;
+	--fubi-blue-100: #e8f0ff;
+	--fubi-blue-50: #f4f8ff;
+
+	/* 语义色 */
+	--fubi-success: #1abc9c;
+	--fubi-warning: #ff9800;
+	--fubi-danger: #f5222d;
+	--fubi-hot: #ff2626;
+	--fubi-orange: #ff5722;
+
+	/* 渐变 */
+	--fubi-gradient: linear-gradient(180deg, #146aff 0%, #0056ff 64%, #002ed7 100%);
+	--fubi-gradient-hover: linear-gradient(180deg, #ff9800, #ff5722);
+	--fubi-gradient-soft: linear-gradient(180deg, #287eff 0%, #0056ff 64%, #0042eb 100%);
+
+	/* 中性色(亮色) */
+	--fubi-bg: #ffffff;
+	--fubi-bg-elevated: #ffffff;
+	--fubi-bg-subtle: #f4f8ff;
+	--fubi-bg-tint: #f7f9fd;
+	--fubi-text: #181818;
+	--fubi-text-muted: #5e646e;
+	--fubi-text-faint: #999999;
+	--fubi-border: #e6eaf2;
+	--fubi-border-strong: #d4d9e2;
+
+	/* 深色区(公告条 / 页脚) */
+	--fubi-dark: #151c43;
+	--fubi-footer: #191a24;
+	--fubi-footer-text: #aab0bd;
+
+	/* 圆角(IDC 站点偏小) */
+	--fubi-radius-sm: 3px;
+	--fubi-radius: 4px;
+	--fubi-radius-lg: 8px;
+	--fubi-radius-pill: 999px;
+
+	/* 阴影(冷色、低透明度) */
+	--fubi-shadow-sm: 0 2px 8px rgba(37, 56, 108, .06);
+	--fubi-shadow: 0 10px 20px rgba(192, 205, 232, .3), 0 0 2px rgba(37, 56, 108, .1);
+	--fubi-shadow-lg: 0 14px 40px rgba(37, 56, 108, .14);
+
+	/* 间距 */
+	--fubi-space-1: 4px;
+	--fubi-space-2: 8px;
+	--fubi-space-3: 12px;
+	--fubi-space-4: 16px;
+	--fubi-space-5: 24px;
+	--fubi-space-6: 32px;
+	--fubi-space-7: 48px;
+	--fubi-space-8: 64px;
+
+	/* 字体 */
+	--fubi-font: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	--fubi-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+	/* 布局 */
+	--fubi-container: 1440px;
+	--fubi-container-narrow: 860px;
+	--fubi-header-height: 66px;
+	--fubi-topbar-height: 44px;
+
+	/* 过渡 */
+	--fubi-transition: .2s ease;
+}
+/**
+ * 伏笔IDC · 布局层
+ * 顶部公告条、页头、导航、用户菜单、容器、栅格、页脚、面包屑、分页。
+ */
+
+/* ------------------------------------------------------------------ */
+/* 容器                                                                */
+/* ------------------------------------------------------------------ */
+.fubi-container {
+	width: 100%;
+	max-width: var(--fubi-container);
+	margin-inline: auto;
+	padding-inline: clamp(16px, 3vw, 40px);
+}
+.fubi-container--narrow { max-width: var(--fubi-container-narrow); }
+.fubi-section { padding-block: var(--fubi-space-8); }
+.fubi-section--narrow { max-width: var(--fubi-container-narrow); margin-inline: auto; }
+
+.fubi-section__head { text-align: center; margin-bottom: var(--fubi-space-6); }
+.fubi-section__title { font-size: clamp(22px, 2.4vw, 30px); margin-bottom: var(--fubi-space-2); }
+.fubi-section__subtitle { color: var(--fubi-text-muted); margin: 0; }
+.fubi-page-head { margin-bottom: var(--fubi-space-5); }
+
+/* ------------------------------------------------------------------ */
+/* 栅格                                                                */
+/* ------------------------------------------------------------------ */
+.fubi-grid { display: grid; gap: var(--fubi-space-5); }
+.fubi-grid--2 { grid-template-columns: repeat(2, 1fr); }
+.fubi-grid--3 { grid-template-columns: repeat(3, 1fr); }
+.fubi-grid--4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1024px) {
+	.fubi-grid--4 { grid-template-columns: repeat(2, 1fr); }
+	.fubi-grid--3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 680px) {
+	.fubi-grid--4, .fubi-grid--3, .fubi-grid--2 { grid-template-columns: 1fr; }
+}
+
+/* ------------------------------------------------------------------ */
+/* 顶部公告条                                                          */
+/* ------------------------------------------------------------------ */
+.fubi-topbar {
+	background: var(--fubi-dark);
+	color: #fff;
+	font-size: 13px;
+}
+.fubi-topbar__inner {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 8px;
+	min-height: var(--fubi-topbar-height);
+	padding-inline: clamp(16px, 3vw, 40px);
+}
+.fubi-topbar__promo { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.fubi-topbar__promo a { color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fubi-topbar__promo a:hover { color: var(--fubi-blue-400); }
+.fubi-topbar__ann { display: none; }
+.fubi-topbar__ann.is-active { display: inline; }
+.fubi-topbar__tag {
+	background: var(--fubi-hot);
+	color: #fff;
+	font-size: 11px;
+	padding: 1px 6px;
+	border-radius: var(--fubi-radius-sm);
+	flex: 0 0 auto;
+}
+@media (max-width: 680px) {
+	.fubi-topbar { font-size: 12px; }
+}
+
+/* ------------------------------------------------------------------ */
+/* 页头                                                                */
+/* ------------------------------------------------------------------ */
+.fubi-header {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	background: var(--fubi-bg-elevated);
+	border-bottom: 1px solid var(--fubi-border);
+	box-shadow: 0 2px 8px rgba(37, 56, 108, .04);
+}
+.fubi-header__inner {
+	display: flex;
+	align-items: center;
+	gap: var(--fubi-space-4);
+	min-height: var(--fubi-header-height);
+	padding-inline: clamp(16px, 3vw, 40px);
+}
+
+.fubi-brand__link {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-weight: 800;
+	font-size: 22px;
+	color: var(--fubi-text);
+}
+.fubi-brand__mark {
+	width: 30px; height: 30px;
+	border-radius: 6px;
+	background: var(--fubi-gradient);
+	position: relative;
+}
+.fubi-brand__mark::after {
+	content: ""; position: absolute; inset: 8px; border-radius: 3px; background: rgba(255, 255, 255, .9);
+}
+.fubi-brand__accent { color: var(--fubi-primary); }
+.fubi-brand img { max-height: 42px; width: auto; }
+
+.fubi-header__nav { margin-left: 20px; }
+.fubi-nav__list { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+.menu-item-link {
+	display: inline-block;
+	padding: 8px 14px;
+	border-radius: var(--fubi-radius);
+	color: var(--fubi-text);
+	font-weight: 700;
+	font-size: 15px;
+	white-space: nowrap;
+}
+.menu-item-link:hover,
+.fubi-nav__list .current-menu-item > .menu-item-link { color: var(--fubi-primary); background: var(--fubi-blue-50); }
+
+.fubi-header__actions { display: flex; align-items: center; gap: var(--fubi-space-2); margin-left: auto; }
+/* 购物车入口 */
+.fubi-header__cart { display: inline-flex; align-items: center; gap: 6px; color: var(--fubi-text); font-size: 14px; white-space: nowrap; }
+.fubi-header__cart:hover { color: var(--fubi-primary); }
+.fubi-header__cart-icon {
+	width: 18px; height: 18px; display: inline-block; opacity: .85;
+	background: no-repeat center / contain;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23181818' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='20' r='1.4'/%3E%3Ccircle cx='18' cy='20' r='1.4'/%3E%3Cpath d='M2 3h2.2l2.2 12.2a1.6 1.6 0 0 0 1.6 1.3h9.3a1.6 1.6 0 0 0 1.6-1.3L21 7H5'/%3E%3C/svg%3E");
+}
+.fubi-header__cart:hover .fubi-header__cart-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230056ff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='20' r='1.4'/%3E%3Ccircle cx='18' cy='20' r='1.4'/%3E%3Cpath d='M2 3h2.2l2.2 12.2a1.6 1.6 0 0 0 1.6 1.3h9.3a1.6 1.6 0 0 0 1.6-1.3L21 7H5'/%3E%3C/svg%3E"); }
+
+/* 页头搜索框 */
+.fubi-header__search {
+	position: relative;
+	display: flex;
+	align-items: center;
+	width: 210px;
+	height: 36px;
+	background: var(--fubi-bg-subtle);
+	border: 1px solid var(--fubi-border);
+	border-radius: var(--fubi-radius-pill);
+	padding: 0 14px 0 34px;
+	transition: border-color var(--fubi-transition), background var(--fubi-transition);
+}
+.fubi-header__search:focus-within { border-color: var(--fubi-primary); background: var(--fubi-bg-elevated); }
+.fubi-header__search-icon {
+	position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+	width: 15px; height: 15px; opacity: .75;
+	background: no-repeat center / contain;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
+}
+.fubi-header__search-input { width: 100%; height: 100%; border: none; background: transparent; padding: 0; font-size: 13px; color: var(--fubi-text); }
+.fubi-header__search-input:focus { box-shadow: none; }
+
+/* 快捷入口:文档中心 | 控制台 | 登录 */
+.fubi-header__quick { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.fubi-header__quick a, .fubi-header__quick-link { color: var(--fubi-text); font-size: 14px; }
+.fubi-header__quick a:hover, .fubi-header__quick-link:hover { color: var(--fubi-primary); }
+.fubi-header__quick-sep { width: 1px; height: 12px; background: var(--fubi-border-strong); display: inline-block; }
+
+/* 菜单 HOT 标记 */
+.navbar-menu-tag {
+	display: inline-block; margin-left: 4px; padding: 0 4px;
+	background: var(--fubi-hot); color: #fff; font-size: 10px; line-height: 15px;
+	border-radius: 3px; vertical-align: 2px; font-weight: 700;
+}
+
+/* 菜单悬停下划线 */
+.menu-item-link { position: relative; }
+.menu-item-link::after {
+	content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px;
+	height: 2px; border-radius: 2px; background: var(--fubi-primary);
+	transform: scaleX(0); transform-origin: center; transition: transform .25s ease;
+}
+.menu-item-link:hover::after { transform: scaleX(1); }
+
+@media (max-width: 1180px) { .fubi-header__search { display: none; } }
+@media (max-width: 980px) { .fubi-header__quick { display: none; } }
+.fubi-header__link { color: var(--fubi-text-muted); font-weight: 500; padding: 6px 8px; }
+.fubi-header__link:hover { color: var(--fubi-primary); }
+
+/* 用户下拉 */
+.fubi-user { position: relative; }
+.fubi-user__toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 5px 10px 5px 6px;
+	border: 1px solid var(--fubi-border-strong);
+	border-radius: var(--fubi-radius-pill);
+	background: var(--fubi-bg-elevated);
+	color: var(--fubi-text);
+	font-weight: 500;
+}
+.fubi-user__toggle:hover { border-color: var(--fubi-primary); }
+.fubi-user__avatar img { border-radius: 50%; display: block; }
+.fubi-user__name { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fubi-user__caret { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid var(--fubi-text-muted); }
+.fubi-user__menu {
+	position: absolute;
+	right: 0;
+	top: calc(100% + 8px);
+	min-width: 180px;
+	background: var(--fubi-bg-elevated);
+	border: 1px solid var(--fubi-border);
+	border-radius: var(--fubi-radius);
+	box-shadow: var(--fubi-shadow-lg);
+	padding: 6px;
+	display: none;
+	z-index: 200;
+}
+.fubi-user.is-open .fubi-user__menu { display: block; }
+.fubi-user__menu a {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 9px 12px;
+	border-radius: var(--fubi-radius-sm);
+	color: var(--fubi-text);
+	font-size: 14px;
+}
+.fubi-user__menu a:hover { background: var(--fubi-blue-50); color: var(--fubi-primary); }
+.fubi-user__menu a.is-danger { color: var(--fubi-danger); }
+.fubi-user__menu a.is-danger:hover { background: rgba(245, 34, 45, .08); color: var(--fubi-danger); }
+.fubi-user__menu-sep { height: 1px; background: var(--fubi-border); margin: 5px 6px; }
+
+/* 主题切换(小) */
+.fubi-theme-toggle {
+	width: 34px; height: 34px;
+	border: 1px solid var(--fubi-border-strong);
+	border-radius: var(--fubi-radius);
+	background: var(--fubi-bg-elevated);
+	display: inline-grid; place-items: center;
+}
+.fubi-theme-toggle__icon {
+	width: 15px; height: 15px;
+	border-radius: 50%;
+	background: var(--fubi-gradient);
+	box-shadow: inset -4px -2px 0 0 var(--fubi-bg-elevated);
+}
+[data-theme="dark"] .fubi-theme-toggle__icon { box-shadow: none; transform: rotate(180deg); }
+
+/* 移动端菜单 */
+.fubi-nav-toggle {
+	display: none;
+	width: 42px; height: 42px;
+	border: 1px solid var(--fubi-border);
+	border-radius: var(--fubi-radius);
+	background: var(--fubi-bg-elevated);
+	flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+}
+.fubi-nav-toggle__bar { width: 18px; height: 2px; background: var(--fubi-text); border-radius: 2px; }
+@media (max-width: 980px) {
+	.fubi-nav-toggle { display: flex; }
+	.fubi-header__cart { display: none; }
+	.fubi-header__nav {
+		position: absolute; left: 0; right: 0; top: 100%;
+		background: var(--fubi-bg-elevated);
+		border-bottom: 1px solid var(--fubi-border);
+		padding: var(--fubi-space-3) 20px;
+		display: none;
+	}
+	.fubi-header__nav.is-open { display: block; }
+	.fubi-nav__list { flex-direction: column; gap: 2px; }
+	.fubi-header__link { display: none; }
+}
+
+/* ------------------------------------------------------------------ */
+/* 面包屑                                                              */
+/* ------------------------------------------------------------------ */
+.fubi-breadcrumb ol {
+	display: flex; flex-wrap: wrap; gap: 6px;
+	list-style: none; margin: 0 0 var(--fubi-space-3); padding: 0;
+	font-size: 13px; color: var(--fubi-text-faint);
+}
+.fubi-breadcrumb li:not(:last-child)::after { content: "/"; margin-left: 6px; color: var(--fubi-border-strong); }
+.fubi-breadcrumb a { color: var(--fubi-text-muted); }
+.fubi-breadcrumb .is-current span { color: var(--fubi-text); }
+
+/* ------------------------------------------------------------------ */
+/* 分页                                                                */
+/* ------------------------------------------------------------------ */
+.fubi-pagination { margin-top: var(--fubi-space-6); }
+.fubi-pagination ul { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; list-style: none; margin: 0; padding: 0; }
+.fubi-pagination a, .fubi-pagination span {
+	display: inline-block; min-width: 36px; padding: 7px 12px; text-align: center;
+	border: 1px solid var(--fubi-border-strong); border-radius: var(--fubi-radius);
+	background: var(--fubi-bg-elevated); color: var(--fubi-text-muted);
+}
+.fubi-pagination .current { background: var(--fubi-primary); border-color: var(--fubi-primary); color: #fff; }
+
+/* ------------------------------------------------------------------ */
+/* 页脚(深色多列)                                                     */
+/* ------------------------------------------------------------------ */
+.fubi-footer {
+	margin-top: var(--fubi-space-8);
+	background: var(--fubi-footer);
+	color: var(--fubi-footer-text);
+	padding-block: var(--fubi-space-7) var(--fubi-space-4);
+}
+.fubi-footer a { color: var(--fubi-footer-text); }
+.fubi-footer a:hover { color: #fff; }
+.fubi-footer__cols {
+	display: grid;
+	grid-template-columns: 1.6fr repeat(4, 1fr);
+	gap: var(--fubi-space-5);
+}
+.fubi-footer__desc { margin-top: var(--fubi-space-3); color: var(--fubi-footer-text); font-size: 13px; }
+.fubi-footer__title { color: #fff; font-size: 15px; margin-bottom: var(--fubi-space-4); }
+.fubi-footer__links { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 13px; }
+.fubi-footer__contact { font-size: 13px; margin-top: 10px; }
+.fubi-footer__contact b { color: #fff; font-size: 18px; }
+.fubi-footer__ico { display: inline-block; vertical-align: -3px; height: 16px; width: auto; margin-right: 4px; }
+.fubi-footer .fubi-brand__link { color: #fff; }
+.fubi-footer .fubi-brand__accent { color: var(--fubi-blue-400); }
+.fubi-footer .fubi-brand img { background: #fff; padding: 5px 10px; border-radius: 6px; max-height: 38px; }
+.fubi-footer__bottom {
+	display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center;
+	margin-top: var(--fubi-space-6); padding-top: var(--fubi-space-4);
+	border-top: 1px solid rgba(255, 255, 255, .1);
+	color: var(--fubi-footer-text); font-size: 13px;
+}
+.fubi-footer__bottom p { margin: 0; }
+@media (max-width: 1024px) { .fubi-footer__cols { grid-template-columns: 1fr 1fr 1fr; } }
+@media (max-width: 680px) { .fubi-footer__cols { grid-template-columns: 1fr 1fr; } }
+
+/* ------------------------------------------------------------------ */
+/* 「产品与服务」悬停下拉大菜单(参照速科云 .Submenu-container.product_services) */
+/* ------------------------------------------------------------------ */
+.menu-item.has-mega { position: static; }
+.fubi-mega {
+	position: absolute; left: 0; right: 0; top: 100%;
+	background: linear-gradient(180deg, #ffffff 0%, #fbfcff 100%);
+	border-top: 1px solid var(--fubi-border);
+	box-shadow: 0 20px 44px rgba(37, 56, 108, .12);
+	display: none; z-index: 200;
+}
+.fubi-mega::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
+.menu-item.has-mega:hover .fubi-mega { display: block; animation: fubiFade .25s ease; }
+
+.fubi-mega__box { max-width: 1680px; margin-inline: auto; position: relative; }
+.fubi-mega__close {
+	position: absolute; top: 18px; right: 26px; width: 18px; height: 18px; z-index: 3; cursor: pointer;
+}
+.fubi-mega__close::before, .fubi-mega__close::after {
+	content: ""; position: absolute; left: 8px; top: 0; width: 2px; height: 18px; background: #9aa1ad; border-radius: 2px;
+}
+.fubi-mega__close::before { transform: rotate(45deg); }
+.fubi-mega__close::after { transform: rotate(-45deg); }
+.fubi-mega__panel { display: flex; align-items: stretch; }
+
+/* 左栏 */
+.fubi-mega__left {
+	width: 288px; min-width: 288px; max-width: 288px;
+	background-color: #F7F9FD;
+	padding: 22px 18px 26px;
+	overflow-y: auto;
+}
+.fubi-mega__title { font-size: 18px; margin: 0 0 10px; padding-left: 12px; color: var(--fubi-text); }
+.fubi-mega__cats { list-style: none; margin: 0; padding: 0; }
+.fubi-mega__cat a {
+	display: inline-flex; align-items: center; gap: 4px;
+	line-height: 42px; padding: 0 12px; border-radius: var(--fubi-radius);
+	color: var(--fubi-text-muted); font-size: 14px;
+}
+.fubi-mega__cat a:hover { background: var(--fubi-bg-elevated); color: var(--fubi-primary); }
+.fubi-mega__hot {
+	display: inline-block; height: 16px; line-height: 16px; padding: 0 4px;
+	background: var(--fubi-gradient); color: #fff; font-size: 10px; border-radius: 2px;
+}
+
+/* 右栏 */
+.fubi-mega__right { flex: 1; background: var(--fubi-bg-elevated); padding: 20px 32px 24px; min-width: 0; }
+
+.fubi-mega__searchrow { display: flex; align-items: flex-end; gap: 24px; width: calc(100% - 60px); margin-bottom: 22px; }
+.fubi-mega__search { position: relative; flex: 1; display: flex; align-items: center; }
+.fubi-mega__search input {
+	width: 100%; height: 40px; padding: 0 16px 0 38px;
+	border: none; border-bottom: 1px solid var(--fubi-border); border-radius: 0;
+	background: transparent; font-size: 15px;
+}
+.fubi-mega__search input:focus { box-shadow: none; border-bottom-color: var(--fubi-primary); }
+.fubi-mega__search-icon {
+	position: absolute; left: 4px; width: 18px; height: 18px; opacity: .75;
+	background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
+}
+.fubi-mega__quick { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 6px; }
+.fubi-mega__quick a { font-size: 13px; color: var(--fubi-text-muted); border: 1px solid var(--fubi-border); border-radius: 3px; padding: 6px 14px; transition: all var(--fubi-transition); }
+.fubi-mega__quick a:hover { color: var(--fubi-primary); border-color: var(--fubi-primary); background: var(--fubi-blue-50); }
+
+.fubi-mega__rec-title { display: flex; align-items: center; gap: 6px; font-size: 15px; margin: 0 0 16px; }
+.fubi-mega__rec-icon {
+	width: 16px; height: 16px; background: var(--fubi-gradient);
+	clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+.fubi-mega__cols { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; }
+.fubi-mega__col { flex: 0 0 40%; max-width: 40%; }
+.fubi-mega__item {
+	display: flex; flex-direction: row; align-items: center; gap: 14px;
+	padding: 18px 20px; margin-bottom: 10px;
+	background: rgba(240, 244, 255, .28); border-radius: var(--fubi-radius);
+	transition: background var(--fubi-transition);
+}
+.fubi-mega__item:hover { background: rgba(0, 86, 255, .07); }
+.fubi-mega__num {
+	font-size: 22px; font-weight: 700; line-height: 1; flex: 0 0 auto;
+	background: var(--fubi-gradient); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.fubi-mega__info { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.fubi-mega__info b { font-size: 14px; font-weight: 600; color: var(--fubi-text); margin-bottom: 3px; }
+.fubi-mega__info i { font-style: normal; font-size: 12px; line-height: 18px; color: var(--fubi-text-muted); }
+.fubi-mega__item:hover .fubi-mega__info b { color: var(--fubi-primary); }
+
+@media (max-width: 980px) { .fubi-mega { display: none !important; } }
+
+/**
+ * 伏笔IDC · 组件层
+ * 按钮、徽标、卡片、规格胶囊、套餐卡、特性卡、表单、表格、tab、手风琴、支付方式、Toast。
+ */
+
+/* ------------------------------------------------------------------ */
+/* 按钮                                                                */
+/* ------------------------------------------------------------------ */
+.fubi-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 9px 20px;
+	border: 1px solid transparent;
+	border-radius: var(--fubi-radius);
+	font-weight: 400;
+	font-size: 14px;
+	line-height: 1.4;
+	color: var(--fubi-text);
+	background: var(--fubi-bg-subtle);
+	cursor: pointer;
+	transition: transform .15s ease, box-shadow .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+	white-space: nowrap;
+}
+.fubi-btn:hover { transform: scale(1.03); }
+.fubi-btn:active { transform: scale(1); }
+
+.fubi-btn--primary {
+	background: var(--fubi-gradient);
+	color: #fff;
+	box-shadow: 0 6px 16px rgba(0, 86, 255, .28);
+}
+.fubi-btn--primary:hover { background: var(--fubi-gradient-hover); color: #fff; box-shadow: 0 8px 20px rgba(255, 87, 34, .34); }
+
+.fubi-btn--ghost {
+	background: var(--fubi-bg-elevated);
+	border-color: var(--fubi-primary);
+	color: var(--fubi-primary);
+}
+.fubi-btn--ghost:hover { background: var(--fubi-blue-50); color: var(--fubi-primary); }
+
+.fubi-btn--white {
+	background: #fff;
+	border-color: transparent;
+	color: var(--fubi-text);
+	box-shadow: var(--fubi-shadow-sm);
+}
+.fubi-btn--white:hover { color: var(--fubi-primary); box-shadow: var(--fubi-shadow); }
+
+.fubi-btn--text { background: transparent; padding-inline: 4px; color: var(--fubi-primary); }
+.fubi-btn--text:hover { background: transparent; transform: none; text-decoration: underline; }
+.fubi-btn--sm { padding: 6px 14px; font-size: 13px; }
+.fubi-btn--lg { padding: 13px 30px; font-size: 16px; }
+.fubi-btn--block { display: flex; width: 100%; }
+
+/* ------------------------------------------------------------------ */
+/* 徽标                                                                */
+/* ------------------------------------------------------------------ */
+.fubi-badge {
+	display: inline-flex; align-items: center; gap: 4px;
+	padding: 2px 8px;
+	border-radius: var(--fubi-radius-sm);
+	font-size: 12px; font-weight: 500;
+	background: var(--fubi-blue-100); color: var(--fubi-primary);
+}
+.fubi-badge--hot { background: var(--fubi-hot); color: #fff; }
+.fubi-badge--sale { background: var(--fubi-orange); color: #fff; }
+.fubi-badge--recommend { background: #fff2e8; color: var(--fubi-orange); border: 1px solid #ffd8bf; }
+.fubi-badge--new { background: var(--fubi-success); color: #fff; }
+.fubi-badge--success { background: rgba(26, 188, 156, .12); color: var(--fubi-success); }
+.fubi-badge--muted { background: var(--fubi-bg-subtle); color: var(--fubi-text-muted); }
+
+.fubi-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--fubi-text-faint); }
+.fubi-dot--green { background: var(--fubi-success); box-shadow: 0 0 0 3px rgba(26, 188, 156, .2); }
+
+/* ------------------------------------------------------------------ */
+/* 卡片 / 面板                                                         */
+/* ------------------------------------------------------------------ */
+.fubi-card, .fubi-panel {
+	background: var(--fubi-bg-elevated);
+	border: 1px solid var(--fubi-border);
+	border-radius: var(--fubi-radius);
+	box-shadow: var(--fubi-shadow-sm);
+	overflow: hidden;
+	transition: box-shadow var(--fubi-transition), transform var(--fubi-transition), border-color var(--fubi-transition);
+}
+.fubi-card:hover { box-shadow: var(--fubi-shadow); transform: translateY(-2px); border-color: var(--fubi-border-strong); }
+.fubi-card__media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.fubi-card__body { padding: var(--fubi-space-5); }
+.fubi-card__title { font-size: 16px; margin-bottom: var(--fubi-space-2); }
+.fubi-card__title a { color: var(--fubi-text); }
+.fubi-card__title a:hover { color: var(--fubi-primary); }
+.fubi-card__excerpt { color: var(--fubi-text-muted); font-size: 13px; }
+.fubi-post-card { display: flex; flex-direction: column; }
+.fubi-panel { padding: var(--fubi-space-5); margin-bottom: var(--fubi-space-5); }
+.fubi-panel__title { font-size: 16px; margin-bottom: var(--fubi-space-4); }
+
+/* ------------------------------------------------------------------ */
+/* 套餐卡(IDC 风格:徽标 + 规格胶囊 + 价格 + CTA)                       */
+/* ------------------------------------------------------------------ */
+.fubi-plan {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	background: var(--fubi-bg-elevated);
+	border: 1px solid var(--fubi-border);
+	border-radius: var(--fubi-radius);
+	padding: var(--fubi-space-5);
+	box-shadow: var(--fubi-shadow-sm);
+	transition: box-shadow var(--fubi-transition), transform var(--fubi-transition), border-color var(--fubi-transition);
+}
+.fubi-plan:hover { box-shadow: var(--fubi-shadow); transform: translateY(-3px); border-color: var(--fubi-primary); }
+.fubi-plan--featured { border-color: var(--fubi-primary); box-shadow: var(--fubi-shadow); }
+.fubi-plan--featured::before {
+	content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+	background: var(--fubi-gradient); border-radius: var(--fubi-radius) var(--fubi-radius) 0 0;
+}
+.fubi-plan__tags { position: absolute; top: -1px; right: 12px; display: flex; gap: 4px; transform: translateY(-50%); }
+.fubi-plan__name { font-size: 16px; margin-bottom: 6px; padding-right: 60px; }
+.fubi-plan__region { font-size: 12px; color: var(--fubi-text-faint); display: flex; align-items: center; gap: 6px; margin-bottom: var(--fubi-space-3); }
+.fubi-plan__specs { list-style: none; margin: 0 0 var(--fubi-space-4); padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.fubi-plan__specs li {
+	font-size: 12px;
+	color: var(--fubi-text-muted);
+	border: 1px solid var(--fubi-border-strong);
+	border-radius: var(--fubi-radius-sm);
+	padding: 2px 8px;
+	line-height: 20px;
+}
+.fubi-plan__footer { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.fubi-plan__price { color: var(--fubi-hot); }
+.fubi-plan__price .fubi-plan__currency { font-size: 14px; font-weight: 600; }
+.fubi-plan__price .fubi-plan__amount { font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+.fubi-plan__price .fubi-plan__unit { font-size: 12px; color: var(--fubi-text-faint); margin-left: 2px; }
+
+/* ------------------------------------------------------------------ */
+/* 特性卡                                                              */
+/* ------------------------------------------------------------------ */
+.fubi-feature {
+	background: var(--fubi-bg-elevated);
+	border: 1px solid var(--fubi-border);
+	border-radius: var(--fubi-radius);
+	padding: var(--fubi-space-5);
+	box-shadow: var(--fubi-shadow-sm);
+	transition: box-shadow var(--fubi-transition), transform var(--fubi-transition);
+}
+.fubi-feature:hover { box-shadow: var(--fubi-shadow); transform: translateY(-2px); }
+.fubi-feature__icon {
+	display: inline-grid; place-items: center;
+	width: 46px; height: 46px; border-radius: 8px;
+	margin-bottom: var(--fubi-space-4);
+	background: var(--fubi-blue-50); color: var(--fubi-primary);
+}
+.fubi-feature__icon svg { width: 24px; height: 24px; }
+.fubi-feature__title { font-size: 16px; margin-bottom: var(--fubi-space-2); }
+.fubi-feature__desc { color: var(--fubi-text-muted); font-size: 13px; margin: 0; }
+
+/* ------------------------------------------------------------------ */
+/* 表单                                                                */
+/* ------------------------------------------------------------------ */
+.fubi-input, .fubi-select, .fubi-textarea,
+input[type="text"], input[type="email"], input[type="password"], input[type="search"],
+input[type="number"], input[type="tel"] {
+	width: 100%;
+	padding: 10px 14px;
+	border: 1px solid var(--fubi-border-strong);
+	border-radius: var(--fubi-radius);
+	background: var(--fubi-bg-elevated);
+	color: var(--fubi-text);
+	transition: border-color var(--fubi-transition), box-shadow var(--fubi-transition);
+}
+.fubi-input:focus, input:focus {
+	border-color: var(--fubi-primary);
+	box-shadow: 0 0 0 3px rgba(0, 86, 255, .15);
+	outline: none;
+}
+label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; }
+.fubi-inline-form { display: flex; gap: var(--fubi-space-2); }
+.fubi-inline-form .fubi-input { flex: 1; }
+.login-remember label { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; }
+.fubi-auth input[type="submit"] {
+	width: 100%; padding: 12px; border: none; border-radius: var(--fubi-radius);
+	background: var(--fubi-gradient); color: #fff; font-weight: 600; cursor: pointer;
+}
+.fubi-auth .login-remember { margin: 10px 0 14px; }
+
+/* ------------------------------------------------------------------ */
+/* 表格                                                                */
+/* ------------------------------------------------------------------ */
+.fubi-table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--fubi-border); border-radius: var(--fubi-radius); background: var(--fubi-bg); }
+.fubi-table-wrap .fubi-table { margin: 0; border: 0; border-radius: 0; }
+.fubi-table-wrap .fubi-table th:first-child, .fubi-table-wrap .fubi-table td:first-child { padding-left: 16px; }
+.fubi-table-wrap .fubi-table th:last-child, .fubi-table-wrap .fubi-table td:last-child { padding-right: 16px; }
+
+.fubi-table {
+	width: 100%; border-collapse: collapse;
+	background: var(--fubi-bg-elevated);
+	border: 1px solid var(--fubi-border);
+	border-radius: var(--fubi-radius);
+	overflow: hidden; font-size: 14px;
+}
+.fubi-table th, .fubi-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--fubi-border); }
+.fubi-table th { background: var(--fubi-bg-tint); font-weight: 600; color: var(--fubi-text-muted); }
+.fubi-table tr:last-child td { border-bottom: none; }
+
+/* ------------------------------------------------------------------ */
+/* 数量选择                                                            */
+/* ------------------------------------------------------------------ */
+.fubi-qty { display: inline-flex; align-items: center; border: 1px solid var(--fubi-border-strong); border-radius: var(--fubi-radius); overflow: hidden; }
+.fubi-qty__btn { width: 32px; height: 34px; border: none; background: var(--fubi-bg-subtle); color: var(--fubi-text); font-size: 16px; }
+.fubi-qty__btn:hover { background: var(--fubi-blue-50); color: var(--fubi-primary); }
+.fubi-qty__input { width: 48px; height: 34px; border: none; text-align: center; background: transparent; }
+
+/* ------------------------------------------------------------------ */
+/* 手风琴                                                              */
+/* ------------------------------------------------------------------ */
+.fubi-accordion { background: var(--fubi-bg-elevated); border: 1px solid var(--fubi-border); border-radius: var(--fubi-radius); overflow: hidden; }
+.fubi-accordion__item { border-bottom: 1px solid var(--fubi-border); }
+.fubi-accordion__item:last-child { border-bottom: none; }
+.fubi-accordion__head {
+	width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+	padding: 16px 20px; border: none; background: transparent; color: var(--fubi-text); font-weight: 600; text-align: left;
+}
+.fubi-accordion__icon { position: relative; width: 14px; height: 14px; flex: 0 0 14px; }
+.fubi-accordion__icon::before, .fubi-accordion__icon::after { content: ""; position: absolute; background: var(--fubi-text-muted); border-radius: 2px; }
+.fubi-accordion__icon::before { left: 0; top: 6px; width: 14px; height: 2px; }
+.fubi-accordion__icon::after { left: 6px; top: 0; width: 2px; height: 14px; transition: transform var(--fubi-transition); }
+.fubi-accordion__item.is-open .fubi-accordion__icon::after { transform: scaleY(0); }
+.fubi-accordion__body { display: none; padding: 0 20px 16px; color: var(--fubi-text-muted); }
+.fubi-accordion__item.is-open .fubi-accordion__body { display: block; }
+
+/* ------------------------------------------------------------------ */
+/* 支付方式                                                            */
+/* ------------------------------------------------------------------ */
+.fubi-pay-methods { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--fubi-space-3); }
+.fubi-pay-method {
+	display: flex; align-items: center; gap: 10px;
+	padding: 14px 16px; border: 1px solid var(--fubi-border-strong); border-radius: var(--fubi-radius);
+	cursor: pointer; font-weight: 500;
+	transition: border-color var(--fubi-transition), background var(--fubi-transition);
+}
+.fubi-pay-method:hover { border-color: var(--fubi-primary); }
+.fubi-pay-method.is-active { border-color: var(--fubi-primary); background: var(--fubi-blue-50); }
+.fubi-pay-method input { accent-color: var(--fubi-primary); }
+
+/* ------------------------------------------------------------------ */
+/* 空状态                                                              */
+/* ------------------------------------------------------------------ */
+.fubi-empty { text-align: center; padding: var(--fubi-space-7) var(--fubi-space-4); color: var(--fubi-text-muted); }
+.fubi-empty h2, .fubi-empty h3 { margin-bottom: var(--fubi-space-2); }
+.fubi-empty--boxed { background: var(--fubi-bg-elevated); border: 1px solid var(--fubi-border); border-radius: var(--fubi-radius); max-width: 520px; margin-inline: auto; }
+
+/* 图标占位 */
+.fubi-ico { width: 18px; height: 18px; display: inline-block; flex: 0 0 18px; border-radius: 4px; background: currentColor; opacity: .35; }
+
+/* 小工具 */
+.fubi-widget { margin-bottom: var(--fubi-space-5); }
+.fubi-widget__title { font-size: 15px; }
+
+/* ------------------------------------------------------------------ */
+/* Toast                                                               */
+/* ------------------------------------------------------------------ */
+.fubi-toast-wrap { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 9999; display: grid; gap: 10px; pointer-events: none; }
+.fubi-toast {
+	background: var(--fubi-bg-elevated); border: 1px solid var(--fubi-border);
+	box-shadow: var(--fubi-shadow-lg); border-radius: var(--fubi-radius);
+	padding: 12px 20px; font-size: 14px;
+	opacity: 0; transform: translateY(-8px);
+	transition: opacity var(--fubi-transition), transform var(--fubi-transition);
+}
+.fubi-toast.is-in { opacity: 1; transform: translateY(0); }
+.fubi-toast--success { border-color: var(--fubi-success); color: var(--fubi-success); }
+.fubi-toast--error { border-color: var(--fubi-danger); color: var(--fubi-danger); }
+
+/* ------------------------------------------------------------------ */
+/* 通用区块标题(sk-title 风格)                                        */
+/* ------------------------------------------------------------------ */
+.fubi-sktitle { text-align: center; padding: 20px 0 46px; }
+.fubi-sktitle__title { font-size: 30px; font-weight: 600; color: var(--fubi-text); line-height: 40px; margin: 0; }
+.fubi-sktitle__desc { margin: 16px 0 0; font-size: 16px; color: rgba(34, 34, 34, .9); }
+[data-theme="dark"] .fubi-sktitle__desc { color: var(--fubi-text-muted); }
+@media (max-width: 680px) {
+	.fubi-sktitle { padding: 12px 0 24px; }
+	.fubi-sktitle__title { font-size: 22px; line-height: 30px; }
+	.fubi-sktitle__desc { font-size: 14px; }
+}
+
+/* ------------------------------------------------------------------ */
+/* 产品项(速科云 product-item 风格)                                   */
+/* ------------------------------------------------------------------ */
+.fubi-prod {
+	position: relative;
+	background: var(--fubi-bg-elevated);
+	border: 1px solid var(--fubi-border);
+	border-radius: var(--fubi-radius);
+	padding: 16px 20px 62px;
+	min-height: 176px;
+	overflow: hidden;
+	transition: box-shadow var(--fubi-transition), border-color var(--fubi-transition);
+}
+.fubi-prod:hover { box-shadow: 0 0 12px rgba(0, 0, 0, .1); border-color: transparent; }
+
+.fubi-prod__ribbon {
+	position: absolute;
+	top: 0; right: 0;
+	width: 62px; height: 62px;
+	background: var(--fubi-gradient-hover);
+	clip-path: polygon(100% 0, 0 0, 100% 100%);
+}
+.fubi-prod__ribbon--hot { background: linear-gradient(135deg, #ff2626, #f04134); }
+.fubi-prod__ribbon--sale { background: linear-gradient(135deg, #ff9800, #ff5722); }
+.fubi-prod__ribbon--recommend { background: linear-gradient(135deg, #ff9800, #ff5722); }
+.fubi-prod__ribbon > span {
+	position: absolute;
+	top: 13px; right: 6px;
+	transform: rotate(45deg);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .5px;
+}
+
+.fubi-prod__head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.fubi-prod__flag { font-size: 12px; color: var(--fubi-primary); background: var(--fubi-blue-100); border-radius: 3px; padding: 1px 6px; }
+.fubi-prod__name { font-size: 16px; color: var(--fubi-text); }
+.fubi-prod__label { font-size: 12px; color: #f04134; background: #ffeceb; border-radius: 3px; padding: 0 5px; }
+.fubi-prod__desc {
+	font-size: 14px; color: var(--fubi-text-muted); line-height: 22px;
+	margin: 8px 0 10px; min-height: 44px;
+	display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.fubi-prod__tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.fubi-prod__tags span {
+	font-size: 12px; color: rgb(158, 165, 178);
+	border: 1px solid rgb(212, 217, 226);
+	padding: 0 8px; line-height: 24px; border-radius: 2px; white-space: nowrap;
+}
+.fubi-prod__bottom { position: absolute; left: 20px; right: 20px; bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.fubi-prod__price { color: var(--fubi-hot); display: flex; align-items: baseline; }
+.fubi-prod__cur { font-size: 13px; font-weight: 600; }
+.fubi-prod__num { font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+.fubi-prod__unit { font-size: 12px; color: var(--fubi-text-faint); margin-left: 3px; }
+.fubi-prod__btn {
+	font-size: 14px; color: var(--fubi-primary); background: var(--fubi-bg-elevated);
+	border: 1px solid var(--fubi-primary); border-radius: var(--fubi-radius); padding: 5px 16px;
+	transition: background var(--fubi-transition), color var(--fubi-transition);
+}
+.fubi-prod__btn:hover { background: var(--fubi-gradient); color: #fff; border-color: transparent; }
+/**
+ * 伏笔IDC · 页面层
+ * Hero、产品 tab 分组、区域机房、解决方案、为什么选择我们、资质、资讯、服务保障、
+ * 产品目录、用户中心、购物车、结算、404。
+ */
+
+/* ------------------------------------------------------------------ */
+/* Hero                                                                */
+/* ------------------------------------------------------------------ */
+.fubi-hero {
+	position: relative;
+	overflow: hidden;
+	background:
+		radial-gradient(900px 420px at 88% -20%, rgba(40, 126, 255, .55), transparent 60%),
+		linear-gradient(135deg, #002ed7 0%, #0056ff 52%, #146aff 100%);
+	color: #fff;
+	padding-block: var(--fubi-space-8);
+}
+.fubi-hero__inner {
+	position: relative;
+	display: grid;
+	grid-template-columns: 1.1fr .9fr;
+	gap: var(--fubi-space-7);
+	align-items: center;
+}
+.fubi-hero__badge {
+	display: inline-block;
+	padding: 4px 14px;
+	border-radius: var(--fubi-radius-pill);
+	background: rgba(255, 255, 255, .16);
+	color: #fff;
+	font-size: 13px;
+	margin-bottom: var(--fubi-space-4);
+}
+.fubi-hero__label { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.fubi-hero__label-chip {
+	background: #f33e3e;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 24px;
+	padding: 0 8px;
+	border-radius: 2px;
+}
+.fubi-hero__label-text { color: rgba(255, 255, 255, .92); font-size: 15px; }
+.fubi-hero__title { font-size: clamp(30px, 4vw, 50px); line-height: 1.14; color: #fff; margin-bottom: var(--fubi-space-4); }
+.fubi-hero__gradient { display: block; color: #cfe0ff; }
+.fubi-hero__desc { font-size: 16px; color: rgba(255, 255, 255, .88); max-width: 54ch; }
+.fubi-hero__actions { display: flex; gap: var(--fubi-space-3); flex-wrap: wrap; margin-bottom: var(--fubi-space-6); }
+.fubi-hero__actions .fubi-btn--primary { background: #fff; color: var(--fubi-primary); box-shadow: 0 8px 20px rgba(0, 0, 0, .18); }
+.fubi-hero__actions .fubi-btn--primary:hover { background: var(--fubi-gradient-hover); color: #fff; }
+.fubi-hero__actions .fubi-btn--ghost { background: transparent; border-color: rgba(255, 255, 255, .6); color: #fff; }
+.fubi-hero__actions .fubi-btn--ghost:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.fubi-hero__stats { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--fubi-space-6); }
+.fubi-hero__stats li { display: flex; flex-direction: column; }
+.fubi-hero__stats strong { font-size: 28px; }
+.fubi-hero__stats span { font-size: 13px; color: rgba(255, 255, 255, .78); }
+
+.fubi-hero__visual { display: grid; place-items: center; }
+.fubi-hero__card {
+	width: 100%; max-width: 400px;
+	background: rgba(255, 255, 255, .1);
+	border: 1px solid rgba(255, 255, 255, .22);
+	border-radius: var(--fubi-radius-lg);
+	padding: var(--fubi-space-5);
+	backdrop-filter: blur(6px);
+	display: grid; gap: 14px;
+}
+.fubi-hero__card-row { display: flex; align-items: center; gap: 10px; font-weight: 600; color: #fff; }
+.fubi-hero__bar { height: 10px; border-radius: var(--fubi-radius-pill); background: rgba(255, 255, 255, .18); overflow: hidden; }
+.fubi-hero__bar span { display: block; height: 100%; background: #fff; opacity: .9; }
+@media (max-width: 900px) { .fubi-hero__inner { grid-template-columns: 1fr; } .fubi-hero__visual { display: none; } }
+
+/* 快速选型条(hero 下方) */
+.fubi-quickbar { background: var(--fubi-bg-elevated); border-bottom: 1px solid var(--fubi-border); }
+.fubi-quickbar__inner { display: flex; flex-wrap: wrap; gap: 10px; padding-block: 14px; align-items: center; }
+.fubi-quickbar__label { color: var(--fubi-text-faint); font-size: 13px; }
+.fubi-quickbar a {
+	font-size: 13px; padding: 4px 12px; border-radius: var(--fubi-radius-pill);
+	background: var(--fubi-bg-subtle); color: var(--fubi-text-muted);
+}
+.fubi-quickbar a:hover { background: var(--fubi-blue-100); color: var(--fubi-primary); }
+
+/* ------------------------------------------------------------------ */
+/* 区块背景变体                                                        */
+/* ------------------------------------------------------------------ */
+.fubi-band { background: var(--fubi-bg-tint); }
+.fubi-section__more { text-align: center; margin-top: var(--fubi-space-6); }
+
+/* ------------------------------------------------------------------ */
+/* 产品 tab 分组                                                       */
+/* ------------------------------------------------------------------ */
+.fubi-tabs { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-bottom: var(--fubi-space-6); }
+.fubi-tabs__btn {
+	padding: 8px 18px; border: 1px solid var(--fubi-border); border-radius: var(--fubi-radius);
+	background: var(--fubi-bg-elevated); color: var(--fubi-text-muted); font-weight: 500;
+}
+.fubi-tabs__btn.is-active { background: var(--fubi-primary); border-color: var(--fubi-primary); color: #fff; }
+
+/* ------------------------------------------------------------------ */
+/* 区域机房                                                            */
+/* ------------------------------------------------------------------ */
+.fubi-regions { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--fubi-space-4); }
+.fubi-region {
+	background: var(--fubi-bg-elevated); border: 1px solid var(--fubi-border);
+	border-radius: var(--fubi-radius); padding: var(--fubi-space-4);
+	display: flex; flex-direction: column; gap: 6px;
+	transition: border-color var(--fubi-transition), box-shadow var(--fubi-transition);
+}
+.fubi-region:hover { border-color: var(--fubi-primary); box-shadow: var(--fubi-shadow); }
+.fubi-region__name { font-weight: 700; color: var(--fubi-text); display: flex; align-items: center; gap: 8px; }
+.fubi-region__flag { width: 18px; height: 12px; border-radius: 2px; background: var(--fubi-gradient); display: inline-block; }
+.fubi-region__line { font-size: 12px; color: var(--fubi-text-faint); }
+.fubi-region__meta { font-size: 13px; color: var(--fubi-text-muted); }
+@media (max-width: 1024px) { .fubi-regions { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .fubi-regions { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------------------------ */
+/* 为什么选择我们 / 解决方案                                            */
+/* ------------------------------------------------------------------ */
+.fubi-why { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--fubi-space-5); }
+.fubi-solutions { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--fubi-space-4); }
+.fubi-solution {
+	background: var(--fubi-bg-elevated); border: 1px solid var(--fubi-border);
+	border-radius: var(--fubi-radius); padding: var(--fubi-space-5); text-align: center;
+	transition: border-color var(--fubi-transition), transform var(--fubi-transition);
+}
+.fubi-solution:hover { border-color: var(--fubi-primary); transform: translateY(-2px); }
+.fubi-solution__title { font-size: 15px; margin: 0 0 4px; }
+.fubi-solution__desc { font-size: 12px; color: var(--fubi-text-faint); margin: 0; }
+@media (max-width: 1024px) { .fubi-why, .fubi-solutions { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .fubi-why, .fubi-solutions { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------------------------ */
+/* 资质认证 / 服务保障                                                  */
+/* ------------------------------------------------------------------ */
+.fubi-certs { display: flex; flex-wrap: wrap; gap: var(--fubi-space-4); justify-content: center; }
+.fubi-cert {
+	display: flex; align-items: center; gap: 10px;
+	padding: 14px 20px; background: var(--fubi-bg-elevated);
+	border: 1px solid var(--fubi-border); border-radius: var(--fubi-radius); font-size: 14px;
+}
+.fubi-cert__ico { width: 28px; height: 28px; border-radius: 6px; background: var(--fubi-blue-50); color: var(--fubi-primary); display: grid; place-items: center; }
+.fubi-cert__img { height: 30px; width: auto; }
+
+.fubi-quality { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--fubi-space-5); text-align: center; }
+.fubi-quality__num { font-size: 30px; font-weight: 700; color: var(--fubi-primary); }
+.fubi-quality__label { color: var(--fubi-text-muted); font-size: 14px; }
+@media (max-width: 680px) { .fubi-quality { grid-template-columns: repeat(2, 1fr); } }
+
+/* ------------------------------------------------------------------ */
+/* 资讯 / 公告                                                         */
+/* ------------------------------------------------------------------ */
+.fubi-news { display: grid; grid-template-columns: 1fr 1fr; gap: var(--fubi-space-5); }
+.fubi-news__list { list-style: none; margin: 0; padding: 0; }
+.fubi-news__list li {
+	display: flex; align-items: center; justify-content: space-between; gap: 16px;
+	padding: 13px 0; border-bottom: 1px dashed var(--fubi-border);
+}
+.fubi-news__list li:last-child { border-bottom: none; }
+.fubi-news__list li > a { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: var(--fubi-text); }
+.fubi-news__list li > a::before {
+	content: ""; width: 6px; height: 6px; border-radius: 50%; flex: 0 0 6px;
+	background: var(--fubi-border-strong); transition: background var(--fubi-transition);
+}
+.fubi-news__list li:hover > a { color: var(--fubi-primary); }
+.fubi-news__list li:hover > a::before { background: var(--fubi-primary); }
+.fubi-news__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fubi-news__new {
+	flex: 0 0 auto; font-size: 10px; line-height: 15px; padding: 0 4px;
+	border-radius: 2px; background: var(--fubi-hot); color: #fff; font-weight: 700;
+}
+.fubi-news__date { color: var(--fubi-text-faint); font-size: 13px; white-space: nowrap; flex: 0 0 auto; }
+@media (max-width: 780px) { .fubi-news { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------------------------ */
+/* 产品目录                                                            */
+/* ------------------------------------------------------------------ */
+.fubi-catalog { display: grid; grid-template-columns: 240px 1fr; gap: var(--fubi-space-6); align-items: start; }
+.fubi-catalog__filters { position: sticky; top: calc(var(--fubi-header-height) + 16px); display: grid; gap: var(--fubi-space-5); }
+.fubi-filter__title { font-size: 14px; color: var(--fubi-text-muted); margin-bottom: var(--fubi-space-2); }
+.fubi-filter__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.fubi-filter__list a { display: block; padding: 7px 12px; border-radius: var(--fubi-radius); color: var(--fubi-text-muted); }
+.fubi-filter__list a:hover { background: var(--fubi-bg-subtle); color: var(--fubi-text); }
+.fubi-filter__list .is-active a { background: var(--fubi-blue-50); color: var(--fubi-primary); font-weight: 600; }
+.fubi-catalog__toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--fubi-space-4); margin-bottom: var(--fubi-space-5); }
+.fubi-catalog__count { color: var(--fubi-text-muted); font-size: 14px; }
+.fubi-catalog__toolbar .fubi-select { width: auto; }
+@media (max-width: 900px) { .fubi-catalog { grid-template-columns: 1fr; } .fubi-catalog__filters { position: static; } }
+
+/* ------------------------------------------------------------------ */
+/* 用户中心                                                            */
+/* ------------------------------------------------------------------ */
+.fubi-uc { display: grid; grid-template-columns: 260px 1fr; gap: var(--fubi-space-6); align-items: start; }
+.fubi-uc-nav {
+	background: var(--fubi-bg-elevated); border: 1px solid var(--fubi-border);
+	border-radius: var(--fubi-radius); overflow: hidden;
+	position: sticky; top: calc(var(--fubi-header-height) + 16px);
+}
+.fubi-uc-nav__user { display: flex; align-items: center; gap: 12px; padding: var(--fubi-space-5); border-bottom: 1px solid var(--fubi-border); background: var(--fubi-blue-50); }
+.fubi-uc-nav__avatar img { border-radius: 50%; }
+.fubi-uc-nav__name { display: block; font-size: 15px; }
+.fubi-uc-nav__balance { font-size: 13px; color: var(--fubi-text-muted); }
+.fubi-uc-nav__balance b { color: var(--fubi-hot); }
+.fubi-uc-nav__list { list-style: none; margin: 0; padding: var(--fubi-space-2); display: grid; gap: 2px; }
+.fubi-uc-nav__item a { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--fubi-radius); color: var(--fubi-text-muted); font-weight: 500; }
+.fubi-uc-nav__item a:hover { background: var(--fubi-bg-subtle); color: var(--fubi-text); }
+.fubi-uc-nav__item.is-active a { background: var(--fubi-primary); color: #fff; }
+.fubi-uc-nav__icon { opacity: .6; }
+.fubi-uc-nav__logout { padding: var(--fubi-space-2); border-top: 1px solid var(--fubi-border); }
+.fubi-uc-panel { background: var(--fubi-bg-elevated); border: 1px solid var(--fubi-border); border-radius: var(--fubi-radius); overflow: hidden; min-height: 420px; }
+.fubi-uc-panel__head { padding: var(--fubi-space-5) var(--fubi-space-5) 0; }
+.fubi-uc-panel__title { font-size: 20px; margin: 0; }
+.fubi-uc-panel__body { padding: var(--fubi-space-5); }
+@media (max-width: 900px) { .fubi-uc { grid-template-columns: 1fr; } .fubi-uc-nav { position: static; } }
+
+/* ------------------------------------------------------------------ */
+/* 购物车 / 结算                                                       */
+/* ------------------------------------------------------------------ */
+.fubi-cart { display: grid; grid-template-columns: 1fr 320px; gap: var(--fubi-space-5); align-items: start; }
+.fubi-cart__summary, .fubi-checkout__summary {
+	background: var(--fubi-bg-elevated); border: 1px solid var(--fubi-border);
+	border-radius: var(--fubi-radius); padding: var(--fubi-space-5);
+	display: grid; gap: var(--fubi-space-3);
+	position: sticky; top: calc(var(--fubi-header-height) + 16px);
+}
+.fubi-cart__summary-title { font-size: 16px; margin: 0; }
+.fubi-cart__row { display: flex; justify-content: space-between; color: var(--fubi-text-muted); }
+.fubi-cart__row--total { font-size: 16px; color: var(--fubi-text); padding-top: var(--fubi-space-3); border-top: 1px solid var(--fubi-border); }
+.fubi-cart__row--total b { color: var(--fubi-hot); font-size: 22px; }
+.fubi-cart__remove { color: var(--fubi-danger); font-size: 13px; }
+.fubi-checkout { display: grid; grid-template-columns: 1fr 340px; gap: var(--fubi-space-5); align-items: start; }
+.fubi-order-items { display: grid; gap: var(--fubi-space-2); }
+.fubi-order-item { display: flex; justify-content: space-between; color: var(--fubi-text-muted); }
+.fubi-checkout__note { font-size: 12px; color: var(--fubi-text-faint); margin: 0; text-align: center; }
+@media (max-width: 900px) { .fubi-cart, .fubi-checkout { grid-template-columns: 1fr; } .fubi-cart__summary, .fubi-checkout__summary { position: static; } }
+
+/* ------------------------------------------------------------------ */
+/* 登录 / 注册(兜底样式;auth.css 更完整)                              */
+/* ------------------------------------------------------------------ */
+.fubi-auth { display: grid; grid-template-columns: 1fr 420px; gap: var(--fubi-space-7); align-items: center; max-width: 960px; margin-inline: auto; }
+
+/* ------------------------------------------------------------------ */
+/* CTA                                                                 */
+/* ------------------------------------------------------------------ */
+.fubi-cta__inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--fubi-space-5);
+	flex-wrap: wrap;
+	background: var(--fubi-gradient);
+	border-radius: var(--fubi-radius);
+	padding: var(--fubi-space-6) var(--fubi-space-7);
+	color: #fff;
+	box-shadow: var(--fubi-shadow);
+}
+.fubi-cta__title { color: #fff; margin-bottom: 4px; }
+.fubi-cta__desc { margin: 0; color: rgba(255, 255, 255, .9); }
+.fubi-cta__inner .fubi-btn--primary { background: #fff; color: var(--fubi-primary); box-shadow: none; }
+.fubi-cta__inner .fubi-btn--primary:hover { background: var(--fubi-gradient-hover); color: #fff; }
+
+/* ------------------------------------------------------------------ */
+/* 404                                                                 */
+/* ------------------------------------------------------------------ */
+.fubi-404 { text-align: center; padding-block: var(--fubi-space-8); }
+.fubi-404__code {
+	font-size: clamp(80px, 18vw, 160px); font-weight: 800; line-height: 1;
+	background: var(--fubi-gradient); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.fubi-404__actions { display: flex; gap: var(--fubi-space-3); justify-content: center; margin-top: var(--fubi-space-5); }
+
+/* ------------------------------------------------------------------ */
+/* Hero 轮播                                                           */
+/* ------------------------------------------------------------------ */
+.fubi-hero--slider { background: none; padding: 0; }
+.fubi-hero__slide {
+	display: none;
+	position: relative;
+	min-height: 460px;
+	overflow: hidden;
+	color: var(--fubi-text);
+	padding-block: var(--fubi-space-8) calc(var(--fubi-space-8) + 24px);
+	background-color: #eef4ff;
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+.fubi-hero__slide::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: linear-gradient(90deg, rgba(255, 255, 255, .78) 0%, rgba(255, 255, 255, .35) 30%, rgba(255, 255, 255, 0) 58%);
+}
+.fubi-hero__slide > .fubi-hero__inner { position: relative; z-index: 2; }
+.fubi-hero__slide.is-active { display: block; }
+@keyframes fubiFade { from { opacity: 0; } to { opacity: 1; } }
+.fubi-hero__dots { position: absolute; left: 0; right: 0; bottom: 84px; display: flex; justify-content: center; gap: 10px; z-index: 5; }
+.fubi-hero__dot { width: 34px; height: 4px; border-radius: 2px; border: none; background: rgba(0, 86, 255, .28); cursor: pointer; transition: background var(--fubi-transition); }
+.fubi-hero__dot.is-active { background: var(--fubi-primary); }
+
+/* 左右箭头 */
+.fubi-hero__arrow {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 7;
+	width: 46px; height: 46px;
+	border-radius: 50%;
+	border: 1px solid rgba(255, 255, 255, .7);
+	background: rgba(255, 255, 255, .55);
+	color: var(--fubi-text);
+	font-size: 16px;
+	display: grid;
+	place-items: center;
+	cursor: pointer;
+	backdrop-filter: blur(4px);
+	transition: background var(--fubi-transition), color var(--fubi-transition), border-color var(--fubi-transition);
+}
+.fubi-hero__arrow:hover { background: var(--fubi-primary); color: #fff; border-color: transparent; }
+.fubi-hero__arrow--prev { left: clamp(16px, 3vw, 40px); }
+.fubi-hero__arrow--next { right: clamp(16px, 3vw, 40px); }
+@media (max-width: 680px) { .fubi-hero__arrow { display: none; } }
+
+/* Hero 页码:当前 / 总数 */
+.fubi-hero__counter {
+	position: absolute;
+	right: clamp(20px, 5vw, 64px);
+	bottom: 84px;
+	z-index: 6;
+	display: inline-flex;
+	align-items: baseline;
+	gap: 4px;
+	font-weight: 700;
+	letter-spacing: .04em;
+	color: var(--fubi-text-muted);
+}
+.fubi-hero__counter .fubi-hero__cur { font-size: 26px; color: var(--fubi-primary); line-height: 1; }
+.fubi-hero__counter .fubi-hero__sep { font-size: 14px; color: var(--fubi-border-strong); }
+.fubi-hero__counter .fubi-hero__total { font-size: 16px; color: var(--fubi-text-muted); }
+
+/* 浅色 Hero 下的文字配色覆盖 */
+.fubi-hero__slide .fubi-hero__title { color: var(--fubi-text); }
+.fubi-hero__slide .fubi-hero__gradient { color: var(--fubi-primary); }
+.fubi-hero__slide .fubi-hero__desc { color: var(--fubi-text-muted); }
+.fubi-hero__slide .fubi-hero__label-text { color: var(--fubi-text-muted); }
+.fubi-hero__slide .fubi-btn--primary { background: var(--fubi-primary); color: #fff; box-shadow: 0 8px 20px rgba(0, 82, 217, .25); }
+.fubi-hero__slide .fubi-btn--primary:hover { background: var(--fubi-gradient-hover); color: #fff; }
+
+/* 区块内的二级 tab */
+.fubi-subtabs { display: inline-flex; gap: 28px; margin-top: 22px; }
+.fubi-subtabs span { font-size: 16px; color: var(--fubi-text-muted); padding-bottom: 6px; border-bottom: 2px solid transparent; cursor: pointer; }
+.fubi-subtabs span.is-active { color: var(--fubi-primary); border-bottom-color: var(--fubi-primary); font-weight: 600; }
+
+/* 解决方案卡描述与操作 */
+.fubi-solution { text-align: left; }
+.fubi-solution__desc {
+	font-size: 13px; color: var(--fubi-text-muted); line-height: 22px; margin: 8px 0 12px;
+	display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: 66px;
+}
+.fubi-solution__actions { display: flex; gap: 16px; }
+.fubi-solution__link { font-size: 13px; color: var(--fubi-primary); }
+.fubi-solution__icon { height: 40px; width: auto; margin-bottom: 12px; }
+
+/* 资讯活动封面 */
+.fubi-activity { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: var(--fubi-space-5); }
+.fubi-activity__card { position: relative; display: block; border-radius: var(--fubi-radius); overflow: hidden; border: 1px solid var(--fubi-border); background: #fff; }
+.fubi-activity__card img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; transition: transform .4s ease; }
+.fubi-activity__card:hover img { transform: scale(1.04); }
+.fubi-activity__body { position: absolute; inset: auto 0 0 0; padding: 14px 16px; background: linear-gradient(0deg, rgba(0, 0, 0, .68), rgba(0, 0, 0, 0)); color: #fff; }
+.fubi-activity__title { display: block; font-weight: 700; }
+.fubi-activity__desc { display: block; font-size: 12px; opacity: .9; }
+@media (max-width: 780px) { .fubi-activity { grid-template-columns: 1fr; } }
+
+/* 三层架构 */
+.fubi-arch__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.fubi-arch__item { background: var(--fubi-bg-elevated); border: 1px solid var(--fubi-border); border-radius: var(--fubi-radius); padding: 30px; text-align: center; }
+.fubi-arch__num { display: block; font-size: 44px; font-weight: 800; line-height: 1; background: var(--fubi-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fubi-arch__label { color: var(--fubi-text-muted); font-size: 14px; margin-top: 8px; display: block; }
+@media (max-width: 680px) { .fubi-arch__row { grid-template-columns: 1fr; } }
+
+/* 条款提示 */
+.fubi-notice { margin-top: 16px; padding: 14px 16px; background: var(--fubi-bg-subtle); border-radius: var(--fubi-radius); }
+.fubi-notice p { font-size: 12px; color: var(--fubi-text-faint); line-height: 20px; margin-bottom: 10px; }
+
+/* 产品项(区域磁贴)尺寸微调 */
+.fubi-prod--tile { min-height: 168px; }
+.fubi-prod--tile .fubi-prod__bottom { justify-content: flex-end; }
+
+/* ------------------------------------------------------------------ */
+/* Hero 下方快捷卡片行(bannerbelow 风格,半透明叠在 hero 下沿)         */
+/* ------------------------------------------------------------------ */
+.fubi-bannerbelow { position: relative; z-index: 11; margin-top: -58px; margin-bottom: var(--fubi-space-7); }
+.fubi-bannerbelow__row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.fubi-bannerbelow__card {
+	display: flex; align-items: center; gap: 12px;
+	padding: 28px 24px;
+	background: rgba(255, 255, 255, .65);
+	backdrop-filter: blur(6px);
+	border: 1px solid rgba(255, 255, 255, .6);
+	border-radius: var(--fubi-radius);
+	box-shadow: 0 12px 30px rgba(37, 56, 108, .14);
+	transition: box-shadow var(--fubi-transition), transform var(--fubi-transition);
+}
+.fubi-bannerbelow__card:hover { box-shadow: 0 0 12px rgba(0, 0, 0, .12); transform: translateY(-2px); }
+.fubi-bannerbelow__icon {
+	width: 60px; height: 60px; flex: 0 0 60px;
+	background-size: cover;
+	background-position: 0 0;
+	background-repeat: no-repeat;
+}
+.fubi-bannerbelow__card:hover .fubi-bannerbelow__icon { animation: fubiIcon 1s steps(30) forwards; }
+@keyframes fubiIcon { from { background-position: 0 0; } to { background-position: 0 100%; } }
+.fubi-bannerbelow__title { font-size: 16px; color: var(--fubi-text); margin: 0; }
+.fubi-bannerbelow__desc { font-size: 13px; color: var(--fubi-text-muted); margin: 2px 0 0; }
+@media (max-width: 1024px) { .fubi-bannerbelow__row { grid-template-columns: repeat(2, 1fr); } .fubi-bannerbelow { margin-top: -40px; } }
+@media (max-width: 560px) { .fubi-bannerbelow__row { grid-template-columns: 1fr; } .fubi-bannerbelow { margin-top: 16px; } }
+
+/* ------------------------------------------------------------------ */
+/* 为什么选择我们(chooseUs 卡片)                                     */
+/* ------------------------------------------------------------------ */
+.fubi-chooseUs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.fubi-chooseUs__item {
+	background: var(--fubi-bg-elevated); border: 1px solid #e6e9ec;
+	border-radius: var(--fubi-radius); padding: 26px 24px;
+	transition: border-color var(--fubi-transition), box-shadow var(--fubi-transition);
+}
+.fubi-chooseUs__item:hover { border-color: var(--fubi-primary); box-shadow: var(--fubi-shadow); }
+.fubi-chooseUs__title { font-size: 18px; color: var(--fubi-text); margin-bottom: 10px; }
+.fubi-chooseUs__desc { font-size: 14px; color: var(--fubi-text-muted); line-height: 24px; margin: 0; }
+.fubi-chooseUs__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.fubi-chooseUs__tags span { font-size: 12px; border: 1px solid #f1f2f5; padding: 2px 8px; border-radius: 2px; color: var(--fubi-text); }
+@media (max-width: 1024px) { .fubi-chooseUs { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .fubi-chooseUs { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------------------------ */
+/* 合作伙伴                                                            */
+/* ------------------------------------------------------------------ */
+.fubi-partners { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.fubi-partners__item {
+	height: 64px; display: grid; place-items: center;
+	background: var(--fubi-bg-elevated); border: 1px solid var(--fubi-border);
+	border-radius: var(--fubi-radius); color: var(--fubi-text-faint); font-size: 14px;
+	transition: border-color var(--fubi-transition), color var(--fubi-transition);
+}
+.fubi-partners__item:hover { border-color: var(--fubi-border-strong); color: var(--fubi-text-muted); }
+.fubi-partners__item img { max-height: 34px; max-width: 76%; width: auto; object-fit: contain; opacity: .85; }
+.fubi-partners__item:hover img { opacity: 1; }
+@media (max-width: 1024px) { .fubi-partners { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .fubi-partners { grid-template-columns: repeat(2, 1fr); } }
+
+/* ------------------------------------------------------------------ */
+/* 产品分区(左侧推广卡 + 右侧产品网格)                                */
+/* ------------------------------------------------------------------ */
+.fubi-psection { display: grid; grid-template-columns: 260px 1fr; gap: 16px; align-items: start; }
+.fubi-psection__promo {
+	display: flex; flex-direction: column; gap: 8px;
+	background: linear-gradient(160deg, var(--fubi-blue-50), #fff);
+	border: 1px solid var(--fubi-border); border-radius: var(--fubi-radius);
+	padding: 30px 22px;
+}
+.fubi-psection__promo-title { font-size: 20px; font-weight: 700; color: var(--fubi-text); }
+.fubi-psection__promo-desc { font-size: 14px; color: var(--fubi-text-muted); line-height: 22px; margin: 8px 0 12px; }
+.fubi-psection__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.fubi-catrow {
+	display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 30px;
+	border-top: 1px solid var(--fubi-border);
+	padding: 18px 0 22px; margin-bottom: 26px;
+}
+.fubi-cat {
+	position: relative; cursor: pointer;
+	border: none; background: transparent; font-family: inherit;
+	display: inline-flex; align-items: center; justify-content: center;
+	padding: 6px 2px 14px;
+	color: var(--fubi-text-muted); font-size: 16px; font-weight: 500; line-height: 1.4;
+	transition: color var(--fubi-transition);
+}
+.fubi-cat__name { font-size: inherit; }
+.fubi-cat:hover { color: var(--fubi-text); }
+.fubi-cat.is-active { color: var(--fubi-text); font-weight: 600; }
+.fubi-cat::after {
+	content: ""; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+	border-bottom: 2px solid var(--fubi-primary); width: 0; transition: width .35s ease-out;
+}
+.fubi-cat.is-active::after { width: 100%; }
+@media (max-width: 900px) {
+	.fubi-psection { grid-template-columns: 1fr; }
+	.fubi-psection__grid { grid-template-columns: 1fr; }
+	.fubi-catrow { gap: 2px 16px; }
+	.fubi-cat { font-size: 14px; }
+}
+
+/* ================================================================== */
+/* 最新活动页(参照速科云 newestactivity)                              */
+/* ================================================================== */
+.fubi-pagebanner {
+	position: relative;
+	overflow: hidden;
+	color: #fff;
+	background:
+		radial-gradient(900px 380px at 85% -30%, rgba(40, 126, 255, .5), transparent 62%),
+		linear-gradient(120deg, #0a1633 0%, #123a8f 60%, #0056ff 100%);
+	padding-block: var(--fubi-space-7);
+}
+.fubi-pagebanner__inner { position: relative; z-index: 2; }
+.fubi-pagebanner__title { color: #fff; font-size: clamp(26px, 3.4vw, 40px); margin-bottom: 12px; }
+.fubi-pagebanner__desc { color: rgba(255, 255, 255, .85); font-size: 16px; margin-bottom: 22px; }
+.fubi-pagebanner .fubi-btn--primary { background: #fff; color: var(--fubi-primary); box-shadow: 0 8px 20px rgba(0, 0, 0, .2); }
+.fubi-pagebanner .fubi-btn--primary:hover { background: var(--fubi-gradient-hover); color: #fff; }
+
+/* Tab 栏(全宽,紧贴 Banner,参照速科云 .cloud-tabs_bg) */
+.fubi-tabbar {
+	background: linear-gradient(180deg, #e9eef7, #fff);
+	box-shadow: 0 4px 4px rgba(0, 0, 0, .05);
+}
+.fubi-tabbar__inner { display: flex; align-items: center; }
+.fubi-tabbar__btn {
+	flex: 1;
+	display: flex; align-items: center; justify-content: center;
+	position: relative;
+	border: none; background: transparent; cursor: pointer;
+	padding: 0;
+}
+.fubi-tabbar__btn::after {
+	content: ""; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+	width: 1px; height: 30px; background: #e8ecef;
+}
+.fubi-tabbar__btn:last-child::after { display: none; }
+.fubi-tabbar__btn span {
+	font-size: 18px; line-height: 62px; font-weight: 700; color: var(--fubi-text-muted);
+	position: relative;
+}
+.fubi-tabbar__btn:hover, .fubi-tabbar__btn.is-active { background: rgba(0, 86, 255, .06); }
+.fubi-tabbar__btn:hover span, .fubi-tabbar__btn.is-active span { color: var(--fubi-text); }
+.fubi-tabbar__btn.is-active span::after {
+	content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+	bottom: 6px; width: 30px; height: 4px; background: var(--fubi-primary); border-radius: 2px;
+}
+
+/* 活动网格 */
+.fubi-actgrid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 40px;
+	padding: 0;
+}
+.fubi-act {
+	position: relative;
+	display: flex; flex-direction: column;
+	background: #fff;
+	border-radius: var(--fubi-radius);
+	box-shadow: var(--fubi-shadow-sm);
+	overflow: hidden;
+	transition: margin-top .3s ease, box-shadow .3s ease;
+}
+.fubi-act:hover { margin-top: -5px; box-shadow: 0 6px 20px rgba(0, 0, 0, .12); }
+.fubi-act__ribbon {
+	position: absolute; top: 15px; left: 0; z-index: 3;
+	padding: 8px 10px; background: var(--fubi-hot); color: #fff;
+	font-size: 12px; font-weight: 700;
+	box-shadow: -1px 2px 4px rgba(0, 0, 0, .5);
+}
+.fubi-act__ribbon::before {
+	content: ""; position: absolute; top: 0; left: -7px; width: 7px; height: 100%;
+	background: inherit; border-radius: 5px 0 0 5px;
+}
+.fubi-act__ribbon::after {
+	content: ""; position: absolute; bottom: -5px; left: -5px; width: 5px; height: 5px;
+	background: rgba(0, 0, 0, .35); border-radius: 5px 0 0 5px;
+}
+.fubi-act__image { display: block; }
+.fubi-act__image img { width: 100%; height: 170px; object-fit: cover; }
+.fubi-act__body { padding: 14px 16px 12px; }
+.fubi-act__text { border-bottom: 1px solid #e8ecef; padding-bottom: 12px; margin-bottom: 10px; }
+.fubi-act__title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.fubi-act__title a { color: var(--fubi-text); }
+.fubi-act__title a:hover { color: var(--fubi-primary); }
+.fubi-act__desc {
+	font-size: 14px; line-height: 20px; color: var(--fubi-text-muted);
+	min-height: 40px; margin: 0;
+	display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.fubi-act__meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.fubi-act__time { font-size: 12px; color: var(--fubi-text-faint); }
+.fubi-act__status { font-size: 12px; padding: 0 4px; border-radius: 3px; }
+.fubi-act__status.is-ongoing, .fubi-act__status.is-longterm { color: var(--fubi-primary); border: 1px solid var(--fubi-primary); }
+.fubi-act__status.is-upcoming { color: var(--fubi-warning); border: 1px solid var(--fubi-warning); }
+.fubi-act__status.is-ended { color: #ff0000; border: 1px solid #ff0000; }
+
+.fubi-actpage { padding-block: 54px 0; }
+.fubi-actpage__tips { text-align: center; font-size: 18px; color: #48576a; padding: 30px 0 90px; }
+
+@media (max-width: 1024px) { .fubi-actgrid { grid-template-columns: repeat(2, 1fr); gap: 24px; } }
+@media (max-width: 768px) {
+	.fubi-actgrid { grid-template-columns: 1fr; padding: 20px 0 30px; }
+	.fubi-tabbar__btn span { font-size: 14px; line-height: 54px; }
+}
+
+/* 活动页顶部轮播(参照速科云 globalBanner:固定高 360px + cover + 左侧文字) */
+.fubi-actbanner { position: relative; height: 360px; overflow: hidden; background: var(--fubi-dark); }
+.fubi-actbanner__slides { position: absolute; inset: 0; z-index: 1; }
+.fubi-actbanner__slide {
+	position: absolute; inset: 0;
+	background-size: 100% 100%; background-position: center; background-repeat: no-repeat;
+	opacity: 0; transition: opacity .6s ease;
+}
+.fubi-actbanner__slide.is-active { opacity: 1; }
+.fubi-actbanner__content { position: relative; z-index: 3; height: 100%; display: flex; align-items: center; }
+.fubi-actbanner::after {
+	content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+	background: linear-gradient(90deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.25) 30%, rgba(255,255,255,0) 52%);
+}
+.fubi-actbanner__text { width: 60%; }
+.fubi-actbanner__title { font-size: 44px; font-weight: 700; line-height: 1.5; margin: 0 0 20px; color: var(--fubi-text); }
+.fubi-actbanner__desc { font-size: 18px; line-height: 2; color: var(--fubi-text-muted); margin: 0 0 20px; }
+.fubi-actbanner__arrow {
+	position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
+	width: 44px; height: 44px; border-radius: 50%;
+	border: 1px solid rgba(255, 255, 255, .6); background: rgba(0, 0, 0, .22); color: #fff;
+	display: grid; place-items: center; cursor: pointer;
+}
+.fubi-actbanner__arrow:hover { background: var(--fubi-primary); border-color: transparent; }
+.fubi-actbanner__arrow--prev { left: 20px; }
+.fubi-actbanner__arrow--next { right: 20px; }
+.fubi-actbanner__dots { position: absolute; left: 0; right: 0; bottom: 16px; z-index: 5; display: flex; justify-content: center; gap: 10px; }
+.fubi-actbanner__dot { width: 32px; height: 4px; border-radius: 2px; border: none; background: rgba(0, 0, 0, .2); cursor: pointer; }
+.fubi-actbanner__dot.is-active { background: var(--fubi-primary); }
+
+@media (max-width: 768px) {
+	.fubi-actbanner { height: 200px; }
+	.fubi-actbanner__text { width: 100%; }
+	.fubi-actbanner__title { font-size: 24px; margin-bottom: 7px; }
+	.fubi-actbanner__desc {
+		font-size: 14px; margin-bottom: 10px;
+		display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+	}
+	.fubi-actbanner__arrow { display: none; }
+}
+
+/* 首页产品模块:分类 Tab(button 重置) + 产品卡片网格 */
+.fubi-cat { border: none; background: transparent; font-family: inherit; font-size: inherit; }
+.fubi-prodgrid { align-items: stretch; }
+.fubi-prodcell { display: flex; }
+.fubi-prodcell > .fubi-prod { width: 100%; }
+
+/* 产品配置 / 购买页(购物车页 ?pid=) */
+.fubi-order { display: grid; grid-template-columns: 1fr 320px; gap: var(--fubi-space-5); align-items: start; }
+.fubi-order__main {
+	background: var(--fubi-bg-elevated); border: 1px solid var(--fubi-border);
+	border-radius: var(--fubi-radius); padding: var(--fubi-space-5);
+}
+.fubi-order__head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.fubi-order__name { font-size: 22px; margin: 0; }
+.fubi-order__desc { color: var(--fubi-text-muted); margin-bottom: var(--fubi-space-4); }
+.fubi-order__label {
+	font-size: 15px; margin: var(--fubi-space-5) 0 var(--fubi-space-3);
+	padding-top: var(--fubi-space-4); border-top: 1px solid var(--fubi-border);
+}
+.fubi-order__specs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.fubi-order__specs li {
+	border: 1px solid var(--fubi-border-strong); border-radius: var(--fubi-radius);
+	padding: 8px 16px; font-size: 14px; color: var(--fubi-text-muted);
+}
+.fubi-order__cycles { display: flex; flex-wrap: wrap; gap: 10px; }
+.fubi-order__cycle {
+	display: inline-flex; align-items: center; gap: 6px;
+	border: 1px solid var(--fubi-border-strong); border-radius: var(--fubi-radius);
+	padding: 9px 16px; cursor: pointer; margin: 0; font-weight: 500;
+	transition: border-color var(--fubi-transition), background var(--fubi-transition), color var(--fubi-transition);
+}
+.fubi-order__cycle:has(input:checked) { border-color: var(--fubi-primary); background: var(--fubi-blue-50); color: var(--fubi-primary); }
+.fubi-order__cycle input { accent-color: var(--fubi-primary); }
+.fubi-order__summary {
+	background: var(--fubi-bg-elevated); border: 1px solid var(--fubi-border);
+	border-radius: var(--fubi-radius); padding: var(--fubi-space-5);
+	display: grid; gap: var(--fubi-space-3);
+	position: sticky; top: calc(var(--fubi-header-height) + 16px);
+}
+@media (max-width: 900px) {
+	.fubi-order { grid-template-columns: 1fr; }
+	.fubi-order__summary { position: static; }
+}
+
+/* 产品配置页(参照速科云购物车:左侧可展开分类 + 右侧套餐卡网格) */
+.fubi-shop-wrap { background: #f7f8fa; padding: 12px 12px 40px; }
+.fubi-shop { display: grid; grid-template-columns: 250px 1fr; gap: 12px; align-items: start; width: 100%; }
+
+.fubi-shop__side { background: #fff; position: sticky; top: calc(var(--fubi-header-height) + 16px); }
+.fubi-shop__search { padding: 12px; border-bottom: 1px solid var(--fubi-border); }
+.fubi-shop__search form { position: relative; display: flex; align-items: center; }
+.fubi-shop__search input { width: 100%; padding: 9px 12px 9px 32px; border: 1px solid var(--fubi-border-strong); border-radius: var(--fubi-radius); font-size: 13px; }
+.fubi-shop__search-icon {
+	position: absolute; left: 11px; width: 14px; height: 14px; opacity: .7;
+	background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
+}
+.fubi-shop__menu { max-height: 70vh; overflow-y: auto; padding-bottom: 12px; }
+.fubi-shop__group { border-bottom: 1px solid var(--fubi-border); }
+.fubi-shop__group:last-child { border-bottom: none; }
+.fubi-shop__group-title {
+	display: flex; align-items: center; justify-content: space-between;
+	padding: 13px 16px; font-size: 14px; font-weight: 600; color: var(--fubi-text);
+	cursor: pointer; list-style: none;
+}
+.fubi-shop__group-title::-webkit-details-marker { display: none; }
+.fubi-shop__group-title:hover { color: var(--fubi-primary); }
+.fubi-shop__group[open] > .fubi-shop__group-title { color: var(--fubi-primary); }
+.fubi-shop__arrow { width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform .2s ease; margin-right: 4px; opacity: .6; }
+.fubi-shop__group[open] .fubi-shop__arrow { transform: rotate(-135deg); }
+.fubi-shop__items { padding-bottom: 6px; }
+.fubi-shop__item {
+	display: flex; align-items: center; justify-content: space-between; gap: 8px;
+	padding: 10px 16px 10px 22px; font-size: 14px; color: var(--fubi-text-muted);
+	border-left: 3px solid transparent; transition: background var(--fubi-transition), color var(--fubi-transition);
+}
+.fubi-shop__item:hover { background: #f2f6ff; color: var(--fubi-text); }
+.fubi-shop__item.is-active { background: #f7f9fd; color: var(--fubi-primary); border-left-color: var(--fubi-primary); font-weight: 600; }
+.fubi-shop__tag { font-size: 11px; line-height: 17px; padding: 0 5px; border-radius: 2px; flex: 0 0 auto; }
+.fubi-shop__tag--cn2 { background: #0056ff; color: #fff; }
+.fubi-shop__tag--hot { background: #ff5722; color: #fff; }
+
+.fubi-shop__main { min-width: 0; }
+.fubi-shop__topbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px 2px 14px; }
+.fubi-shop__back { display: inline-flex; align-items: center; gap: 2px; color: var(--fubi-text-muted); font-size: 14px; }
+.fubi-shop__back:hover { color: var(--fubi-primary); }
+.fubi-shop__region { font-size: 15px; font-weight: 600; color: var(--fubi-text); }
+.fubi-shop__desc { font-size: 14px; color: var(--fubi-text-muted); }
+
+.fubi-shop__notice {
+	display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+	background: #eef4ff; border-radius: var(--fubi-radius);
+	padding: 12px 16px; margin-bottom: 16px; font-size: 14px; color: #2158c7;
+}
+.fubi-shop__notice a { color: #0056ff; font-weight: 600; }
+.fubi-shop__notice-icon {
+	width: 18px; height: 18px; border-radius: 50%; background: #0056ff; color: #fff;
+	display: inline-grid; place-items: center; font-size: 12px; font-style: italic; font-weight: 700; flex: 0 0 18px;
+}
+
+/* 套餐卡网格 */
+.fubi-plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(228px, 1fr)); gap: 14px; align-items: start; }
+.fubi-plan-card {
+	background: #fff; border: 1px solid #d4d6d9; border-radius: 0;
+	transition: border-color .3s, box-shadow .3s;
+}
+.fubi-plan-card:hover { border-color: var(--fubi-primary); box-shadow: -2px -2px 20px rgba(55, 99, 170, .1), 8px 8px 20px rgba(55, 99, 170, .1); }
+.fubi-plan-card.is-active { border-color: var(--fubi-primary); box-shadow: 0 0 0 1px var(--fubi-primary) inset; }
+.fubi-plan-card__head { background: #f7f7f9; padding: 14px 16px; border-bottom: 1px solid var(--fubi-border); }
+.fubi-plan-card__head h5 { margin: 0; font-size: 14px; font-weight: 600; color: #000; }
+.fubi-plan-card__body { padding: 12px 16px 16px; }
+.fubi-params { list-style: none; margin: 0; padding: 0; }
+.fubi-params__row { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; font-size: 13px; }
+.fubi-params__label { color: #212529; white-space: nowrap; }
+.fubi-params__value { color: #74788d; text-align: right; }
+.fubi-plan-card__note { font-size: 12px; color: var(--fubi-text-faint); margin: 10px 0 12px; }
+.fubi-plan-card__price { color: #1a1f36; font-size: 24px; font-weight: 700; margin-bottom: 12px; }
+.fubi-plan-card__price i { font-size: 14px; font-style: normal; }
+.fubi-plan-card__price em { font-size: 12px; font-style: normal; color: var(--fubi-text-faint); margin-left: 4px; font-weight: 400; }
+.fubi-plan-card__btn {
+	display: flex; align-items: center; justify-content: center;
+	height: 42px; background: #0056ff; color: #fff; font-size: 15px; border-radius: 2px;
+	transition: background var(--fubi-transition);
+}
+.fubi-plan-card__btn:hover { background: #0042eb; color: #fff; }
+.fubi-plan-card__btn.is-disabled { background: #e9e9ed; color: #9a9aa5; cursor: not-allowed; }
+
+@media (max-width: 900px) {
+	.fubi-shop { grid-template-columns: 1fr; }
+	.fubi-shop__side { position: static; }
+	.fubi-plans { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+}
+
+/* 公告详情返回 */
+.fubi-entry__back { margin-top: 24px; }
+
+/* 文章/公告详情排版 */
+.fubi-entry {
+	background: var(--fubi-bg-elevated); border: 1px solid var(--fubi-border);
+	border-radius: var(--fubi-radius); padding: 32px 36px;
+}
+.fubi-entry__header { padding-bottom: 18px; margin-bottom: 22px; border-bottom: 1px solid var(--fubi-border); }
+.fubi-entry__title { font-size: clamp(22px, 2.6vw, 30px); margin-bottom: 12px; }
+.fubi-entry__meta { display: flex; align-items: center; gap: 12px; color: var(--fubi-text-muted); font-size: 13px; }
+.fubi-entry__content { color: var(--fubi-text); font-size: 15px; line-height: 1.9; word-break: break-word; }
+.fubi-entry__content > p { margin: 0 0 1.1em; }
+.fubi-entry__content h2 { font-size: 20px; margin: 1.6em 0 .6em; }
+.fubi-entry__content h3 { font-size: 17px; margin: 1.4em 0 .5em; }
+.fubi-entry__content ul, .fubi-entry__content ol { padding-left: 1.4em; margin: 0 0 1.1em; }
+.fubi-entry__content li { margin-bottom: .4em; }
+.fubi-entry__content blockquote {
+	border-left: 3px solid var(--fubi-primary); background: var(--fubi-blue-50);
+	padding: 12px 16px; border-radius: 0 var(--fubi-radius) var(--fubi-radius) 0;
+	margin: 0 0 1.1em; color: var(--fubi-text-muted);
+}
+.fubi-entry__content img { border-radius: var(--fubi-radius); }
+.fubi-entry__content a { color: var(--fubi-primary); text-decoration: underline; }
+.fubi-entry__content table { width: 100%; border-collapse: collapse; margin: 0 0 1.1em; }
+.fubi-entry__content th, .fubi-entry__content td { border: 1px solid var(--fubi-border); padding: 8px 12px; }
+.fubi-entry__content th { background: var(--fubi-bg-subtle); }
+@media (max-width: 680px) { .fubi-entry { padding: 22px 18px; } }
+
+/* 资讯中心(/news/) */
+.fubi-newsbanner {
+	background: linear-gradient(120deg, #0a1633 0%, #123a8f 60%, #0056ff 100%);
+	color: #fff; padding-block: 34px;
+}
+.fubi-newsbanner__inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.fubi-newsbanner__title { color: #fff; font-size: clamp(22px, 2.6vw, 30px); margin: 0; }
+.fubi-newsbanner__search { display: flex; background: #fff; border-radius: var(--fubi-radius-pill); overflow: hidden; }
+.fubi-newsbanner__search input { border: none; padding: 10px 18px; min-width: 260px; }
+.fubi-newsbanner__search input:focus { box-shadow: none; }
+.fubi-newsbanner__search button { border: none; background: var(--fubi-gradient); color: #fff; padding: 0 22px; cursor: pointer; font-weight: 600; }
+
+.fubi-newscenter { display: grid; grid-template-columns: 1fr 300px; gap: 24px; align-items: start; padding-block: 24px 50px; }
+.fubi-newstabs { display: flex; flex-wrap: wrap; gap: 4px 26px; border-bottom: 1px solid var(--fubi-border); margin-bottom: 20px; }
+.fubi-newstabs__item { position: relative; padding: 10px 2px 14px; color: var(--fubi-text-muted); font-size: 15px; font-weight: 500; }
+.fubi-newstabs__item:hover { color: var(--fubi-text); }
+.fubi-newstabs__item.is-active { color: var(--fubi-primary); font-weight: 600; }
+.fubi-newstabs__item.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--fubi-primary); }
+
+.fubi-newsfeed { display: grid; gap: 16px; }
+.fubi-newsfeed__item {
+	display: grid; grid-template-columns: 220px 1fr; gap: 18px;
+	background: #fff; border: 1px solid var(--fubi-border); border-radius: var(--fubi-radius);
+	padding: 16px; transition: box-shadow var(--fubi-transition), border-color var(--fubi-transition);
+}
+.fubi-newsfeed__item:hover { box-shadow: var(--fubi-shadow); border-color: var(--fubi-border-strong); }
+.fubi-newsfeed__thumb { display: block; border-radius: var(--fubi-radius); overflow: hidden; }
+.fubi-newsfeed__thumb img { width: 100%; height: 132px; object-fit: cover; transition: transform .4s ease; }
+.fubi-newsfeed__item:hover .fubi-newsfeed__thumb img { transform: scale(1.05); }
+.fubi-newsfeed__title { font-size: 17px; margin: 0 0 8px; }
+.fubi-newsfeed__title a { color: var(--fubi-text); }
+.fubi-newsfeed__title a:hover { color: var(--fubi-primary); }
+.fubi-newsfeed__desc {
+	color: var(--fubi-text-muted); font-size: 14px; line-height: 22px; margin: 0 0 12px;
+	display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.fubi-newsfeed__meta { display: flex; align-items: center; gap: 14px; font-size: 12px; color: var(--fubi-text-faint); }
+.fubi-newsfeed__cat { padding: 1px 8px; border-radius: 2px; }
+.fubi-newsfeed__cat--news { background: var(--fubi-blue-100); color: var(--fubi-primary); }
+.fubi-newsfeed__cat--ann { background: #fff2e8; color: var(--fubi-orange); }
+.fubi-newsfeed__cat--doc { background: #e8f7f1; color: var(--fubi-success); }
+
+.fubi-sidecats { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.fubi-sidecats a { display: block; padding: 9px 12px; border-radius: var(--fubi-radius); color: var(--fubi-text-muted); font-size: 14px; }
+.fubi-sidecats a:hover { background: var(--fubi-bg-subtle); color: var(--fubi-text); }
+.fubi-sidecats .is-active a { background: var(--fubi-blue-50); color: var(--fubi-primary); font-weight: 600; }
+
+@media (max-width: 900px) {
+	.fubi-newscenter { grid-template-columns: 1fr; }
+	.fubi-newsfeed__item { grid-template-columns: 1fr; }
+	.fubi-newsfeed__thumb img { height: 170px; }
+}
+
+/* 经典首页：为左右轮播箭头预留空间 */
+@media (min-width: 681px) {
+	.fubi-hero__inner { padding-inline: 64px; }
+	.fubi-hero__arrow--prev { left: 12px; }
+	.fubi-hero__arrow--next { right: 12px; }
+}
+
+/* 经典首页：标题换行更均衡 */
+.fubi-hero__title { text-wrap: balance; }
+
+/* 经典首页：控制标题字号，避免单字换行 */
+.fubi-hero__title { font-size: clamp(30px, 3.4vw, 44px); }
+
+/* 经典首页：移动端提高文字可读性 */
+@media (max-width: 680px) {
+	.fubi-hero__slide::before {
+		background: linear-gradient(180deg, rgba(255, 255, 255, .94) 0%, rgba(255, 255, 255, .82) 52%, rgba(255, 255, 255, .35) 100%);
+	}
+}
+
+/* 仅用于经典首页 Hero：内容宽度与新首页区块保持一致 */
+.hc-legacy-hero .fubi-container { max-width: 1200px; }

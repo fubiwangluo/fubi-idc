@@ -22,6 +22,7 @@ class HomeClassicService
             'hero' => [
                 'slides' => [
                     [
+                        'content'     => '云服务器 · 物理机 · CDN 加速',
                         'label'       => '伏笔云 Fubi',
                         'title'       => '稳定、简单的云服务器',
                         'description' => '多地域节点，BGP 与 CN2 线路可选，按需配置，支付后快速开通。',
@@ -30,6 +31,7 @@ class HomeClassicService
                         'image'       => 'assets/images/sky/hero-1.jpg',
                     ],
                     [
+                        'content'     => '低延迟 · 三网直连',
                         'label'       => '香港节点',
                         'title'       => '香港 CN2，低延迟直连',
                         'description' => '免备案，三网优化，适合建站、跨境业务与低延迟访问。',
@@ -38,6 +40,7 @@ class HomeClassicService
                         'image'       => 'assets/images/sky/hero-2.png',
                     ],
                     [
+                        'content'     => '大带宽 · 高防御',
                         'label'       => '高防节点',
                         'title'       => '高防实例，业务更稳',
                         'description' => '50G-200G 防御，上海、北京、香港高防节点，自动清洗攻击流量。',
@@ -46,6 +49,7 @@ class HomeClassicService
                         'image'       => 'assets/images/sky/hero-3.png',
                     ],
                     [
+                        'content'     => '加速 · 轻量实例',
                         'label'       => 'CDN / 挂机宝',
                         'title'       => '全球 CDN 与轻量实例',
                         'description' => '站点加速、轻量常驻任务，开通即用，适合建站与边缘业务。',
@@ -166,6 +170,7 @@ class HomeClassicService
             $s = is_array($input['hero']['slides'][$i] ?? null) ? $input['hero']['slides'][$i] : [];
             $def = $d['hero']['slides'][$i];
             $config['hero']['slides'][$i] = [
+                'content'     => $this->text($s['content'] ?? $def['content'], 80),
                 'label'       => $this->text($s['label'] ?? $def['label'], 40),
                 'title'       => $this->text($s['title'] ?? $def['title'], 100),
                 'description' => $this->text($s['description'] ?? $def['description'], 240),

@@ -55,11 +55,15 @@ $heading = static function ( string $key, string $title ) use ( $c ) : void {
 				<div class="border rounded-3 p-3 mb-3">
 					<div class="fw-semibold mb-2">第 <?php echo $i + 1; ?> 张</div>
 					<div class="row g-3">
+						<div class="col-md-4">
+							<label class="form-label">辅助文字</label>
+							<input class="form-control form-control-sm" name="hero[slides][<?php echo $i; ?>][content]" value="<?php echo e( $s['content'] ?? '' ); ?>" placeholder="云服务器 · 物理机 · CDN 加速">
+						</div>
 						<div class="col-md-3">
 							<label class="form-label">角标</label>
 							<input class="form-control form-control-sm" name="hero[slides][<?php echo $i; ?>][label]" value="<?php echo e( $s['label'] ?? '' ); ?>">
 						</div>
-						<div class="col-md-9">
+						<div class="col-md-5">
 							<label class="form-label">标题</label>
 							<input class="form-control form-control-sm" name="hero[slides][<?php echo $i; ?>][title]" value="<?php echo e( $s['title'] ?? '' ); ?>">
 						</div>

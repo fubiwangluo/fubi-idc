@@ -64,40 +64,46 @@ $featured = $articles[0] ?? null;
 $articleList = array_slice( $articles, 1, 5 );
 ?>
 <main class="hc-home">
-	<!-- Hero -->
-	<section class="hc-hero" data-hc-hero>
-		<div class="hc-container hc-hero__inner">
-			<div class="hc-hero__copy">
-				<?php foreach ( $slides as $i => $slide ) : ?>
-					<div class="hc-hero__slide<?php echo 0 === $i ? ' is-active' : ''; ?>" data-hc-slide>
-						<span class="hc-eyebrow"><?php echo e( $slide['label'] ?? '' ); ?></span>
-						<h1 class="hc-hero__title"><?php echo e( $slide['title'] ?? '' ); ?></h1>
-						<p class="hc-hero__desc"><?php echo e( $slide['description'] ?? '' ); ?></p>
-						<div class="hc-hero__actions">
-							<a class="hc-btn hc-btn--primary" href="<?php echo e( link_url( $slide['url'] ?? 'product' ) ); ?>">
-								<?php echo e( $slide['button'] ?? '立即选购' ); ?>
-								<i class="bi bi-arrow-right"></i>
+	<!-- Hero 轮播 -->
+	<section class="fubi-hero fubi-hero--slider hc-legacy-hero" data-autoplay="6000">
+		<?php foreach ( $slides as $i => $slide ) : ?>
+			<div class="fubi-hero__slide<?php echo 0 === $i ? ' is-active' : ''; ?>" style="background-image:url('<?php echo e( link_url( $slide['image'] ?? '' ) ); ?>')">
+				<div class="fubi-container fubi-hero__inner">
+					<div class="fubi-hero__content">
+						<div class="fubi-hero__label">
+							<?php if ( '' !== (string) ( $slide['content'] ?? '' ) ) : ?>
+								<span class="fubi-hero__label-text"><?php echo e( $slide['content'] ); ?></span>
+							<?php endif; ?>
+							<?php if ( '' !== (string) ( $slide['label'] ?? '' ) ) : ?>
+								<span class="fubi-hero__label-chip"><?php echo e( $slide['label'] ); ?></span>
+							<?php endif; ?>
+						</div>
+						<h1 class="fubi-hero__title"><?php echo e( $slide['title'] ?? '' ); ?></h1>
+						<p class="fubi-hero__desc"><?php echo e( $slide['description'] ?? '' ); ?></p>
+						<div class="fubi-hero__actions">
+							<a class="fubi-btn fubi-btn--primary fubi-btn--lg" href="<?php echo e( link_url( $slide['url'] ?: '#products' ) ); ?>">
+								<?php echo e( $slide['button'] ?: '立即选购' ); ?>
 							</a>
-							<a class="hc-btn hc-btn--ghost" href="#products">查看产品</a>
 						</div>
 					</div>
-				<?php endforeach; ?>
-				<?php if ( count( $slides ) > 1 ) : ?>
-					<div class="hc-hero__dots" aria-label="轮播切换">
-						<?php foreach ( $slides as $i => $slide ) : ?>
-							<button class="hc-hero__dot<?php echo 0 === $i ? ' is-active' : ''; ?>" type="button" data-hc-dot="<?php echo (int) $i; ?>" aria-label="第 <?php echo (int) ( $i + 1 ); ?> 张"></button>
-						<?php endforeach; ?>
-					</div>
-				<?php endif; ?>
+				</div>
 			</div>
-			<div class="hc-hero__media">
+		<?php endforeach; ?>
+
+		<?php if ( count( $slides ) > 1 ) : ?>
+			<button class="fubi-hero__arrow fubi-hero__arrow--prev" type="button" aria-label="上一张">&#10094;</button>
+			<div class="fubi-hero__dots">
 				<?php foreach ( $slides as $i => $slide ) : ?>
-					<div class="hc-hero__image<?php echo 0 === $i ? ' is-active' : ''; ?>" data-hc-image>
-						<img src="<?php echo e( link_url( $slide['image'] ?? '' ) ); ?>" alt="<?php echo e( $slide['title'] ?? '' ); ?>" loading="<?php echo 0 === $i ? 'eager' : 'lazy'; ?>">
-					</div>
+					<button type="button" class="fubi-hero__dot<?php echo 0 === $i ? ' is-active' : ''; ?>" aria-label="第 <?php echo (int) ( $i + 1 ); ?> 张"></button>
 				<?php endforeach; ?>
 			</div>
-		</div>
+			<div class="fubi-hero__counter">
+				<b class="fubi-hero__cur">01</b>
+				<span class="fubi-hero__sep">/</span>
+				<span class="fubi-hero__total"><?php echo e( str_pad( (string) count( $slides ), 2, '0', STR_PAD_LEFT ) ); ?></span>
+			</div>
+			<button class="fubi-hero__arrow fubi-hero__arrow--next" type="button" aria-label="下一张">&#10095;</button>
+		<?php endif; ?>
 	</section>
 
 	<!-- 快捷入口 -->
@@ -364,40 +370,6 @@ $articleList = array_slice( $articles, 1, 5 );
 
 <script>
 (function () {
-	var hero = document.querySelector('[data-hc-hero]');
-	if (hero) {
-		var slides = hero.querySelectorAll('[data-hc-slide]');
-		var images = hero.querySelectorAll('[data-hc-image]');
-		var dots = hero.querySelectorAll('[data-hc-dot]');
-		var index = 0;
-		var timer = null;
-		function show(n) {
-			if (!slides.length) { return; }
-			index = (n + slides.length) % slides.length;
-			for (var i = 0; i < slides.length; i++) {
-				slides[i].classList.toggle('is-active', i === index);
-			}
-			for (var j = 0; j < images.length; j++) {
-				images[j].classList.toggle('is-active', j === index);
-			}
-			for (var k = 0; k < dots.length; k++) {
-				dots[k].classList.toggle('is-active', k === index);
-			}
-		}
-		function play() {
-			if (slides.length < 2) { return; }
-			timer = setInterval(function () { show(index + 1); }, 6000);
-		}
-		Array.prototype.forEach.call(dots, function (dot) {
-			dot.addEventListener('click', function () {
-				show(parseInt(dot.getAttribute('data-hc-dot'), 10) || 0);
-				if (timer) { clearInterval(timer); }
-				play();
-			});
-		});
-		play();
-	}
-
 	var tabs = document.querySelectorAll('[data-hc-tab]');
 	var cards = document.querySelectorAll('[data-hc-group]');
 	if (tabs.length && cards.length) {
