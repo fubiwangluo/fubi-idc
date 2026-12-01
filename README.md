@@ -75,6 +75,10 @@
 | --- | --- |
 | ![管理后台](docs/screenshots/admin.jpg) | ![上游供应商配置](docs/screenshots/supplier.jpg) |
 
+| 登录页 · 农场风 | 登录页 · 品牌分栏 |
+| --- | --- |
+| ![登录页农场风](docs/screenshots/auth-farm.jpg) | ![登录页品牌分栏](docs/screenshots/auth-brand.jpg) |
+
 ## 技术栈
 
 - PHP 8.2 / ThinkPHP 8.1
